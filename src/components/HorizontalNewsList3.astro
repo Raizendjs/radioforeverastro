@@ -1,0 +1,91 @@
+---
+// Props del componente
+const { 
+  category = "", 
+  postCount = 6,
+  offset = 0
+} = Astro.props;
+
+// Importar funciones
+const { getArticlesWithOffset, formatDate } = await import('../utils/wordpressHelpers.js');
+
+// Obtener artículos
+const articles = await getArticlesWithOffset(category, offset, postCount);
+---
+
+<div class="horizontal-news-list-container mx-auto px-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+    {Array.isArray(articles) && articles.length > 0 ? (
+      articles.map((article, index) => {
+        // Generar slug para el enlace interno
+        const title = article.title?.rendered || 'articulo-sin-titulo';
+        const slug = article.slug || title
+          .toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\w\s]/gi, '')
+          .replace(/\s+/g, '-')
+          .substring(0, 50);
+        
+        const articleUrl = `/news/${slug}`;
+        
+        return (
+          <article class="news-item-horizontal bg-gray-950 hover:bg-gray-50 transition-all duration-200 hover:shadow-sm group">
+            <!-- Enlace que cubre toda la tarjeta -->
+            <a href={articleUrl} class="block h-full">
+              <div class="flex flex-col h-60">
+                <!-- Imagen -->
+                <div class="h-40 flex overflow-hidden">
+                  {article._embedded?.['wp:featuredmedia']?.[0]?.source_url ? (
+                    <img
+                      src={article._embedded['wp:featuredmedia'][0].source_url}
+                      alt={article.title?.rendered || 'Imagen de noticia'}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="w-full h-full  from-gray-100 to-gray-200 flex items-center justify-center">
+                      <span class="text-gray-400   text-xs">Sin imagen</span>
+                    </div>
+                  )}
+                </div>
+                
+                <!-- Contenido -->
+                <div class="flex-1 p-3 flex flex-col">
+                  <!-- Título -->
+                  <h3 class="news-title text-xs font-medium text-gray-200 leading-tight line-clamp-2 mb-2 group-hover:text-blue-600 transition-colors">
+                    {article.title?.rendered || 'Título no disponible'}
+                  </h3>
+                  
+                  <!-- Fecha -->
+                  <div class="flex flex-col space-y-1 mt-auto">
+                    <span class="news-date text-gray-500 text-xs">
+                      {formatDate(article.date)}
+                    </span>
+                    <span class="news-read-more text-blue-600 text-xs font-medium group-hover:underline">
+                      Leer más
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </article>
+        );
+      })
+    ) : (
+      <div class="empty-state col-span-full text-center py-8">
+        <p class="text-gray-500 text-xs">
+          No se encontraron artículos {category ? `en la categoría "${category}"` : ''}.
+        </p>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+
+import Videostream from "../../components/Videostream.astro";
+import Rfnoticiasenvivo from "../../components/Rfnoticiasenvivo.astro";
+import EntrevistaList from "../../components/EntrevistaList.astro";
+import Banner1 from '../../components/Banner1.astro';
+import Titulos from '../../components/Titulos.astro';
+---
+
+
+<Layout title="Caso Triple A: Aquiles Alvarez no debería esconderse - Entrevista con Andrés Guschmer " >
+
+
+
+
+    <div class="w-full max-w-10/12 h-auto m-auto flex flex-col lg:flex-row  mt-3 gap-2">
+
+ 
+
+        <div class="w-full lg:w-4/6 h-auto p-4 border-gray-50 border rounded-lg ">
+        <!-- Contenido del div de 60% -->
+        <h3 class="text-3xl mb-5 font-bold" >  ¿Será Alemania imbatible para Ecuador en el Mundial 2026? - Entrevista con Pedro Pablo Moreira</h3>
+
+        <Banner1 />
+        <br>
+        
+        <iframe width="100%" height="455" src="https://www.youtube.com/embed/eLwu4XW1rCU?si=7XsqnFgyv2qS83IP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        
+       <br><br>
+        <p class="font-stretch-normal" > 
+
+            El Grupo E del Mundial 2026 se perfila como uno de los más emocionantes, combinando tradición, talento internacional y la ilusión de un debutante. En el programa Informativo Forever, el periodista Pedro Pablo Moreira analizó en detalle las fortalezas y desafíos de Alemania, Costa de Marfil y Curazao, ofreciendo un panorama completo de lo que los fanáticos pueden esperar en la fase de grupos.
+<br><br>
+Alemania, tetracampeona mundial, llega con una plantilla que refleja la globalización del fútbol. Jugadores como Jamal Musiala y Antonio Rüdiger simbolizan la mezcla de raíces y experiencia europea, combinando talento formado dentro y fuera del país. Moreira destacó que esta diversidad otorga al equipo profundidad táctica y versatilidad, manteniendo su jerarquía histórica, pero con dinámicas innovadoras que pueden sorprender a sus rivales.
+<br><br>
+Costa de Marfil, en cambio, apuesta por jugadores que desarrollaron su carrera en ligas competitivas de Europa. Amad Diallo (Manchester United) y Ousmane Diómandé (Sporting CP) son ejemplos de cómo la experiencia internacional fortalece al equipo. Según Moreira, la selección africana combina calidad individual y cohesión, lo que la convierte en un rival imprevisible y competitivo, capaz de enfrentar a cualquier potencia del grupo.
+<br><br>
+Curazao celebra su estreno mundialista, un logro que refleja planificación y trabajo sostenido en el desarrollo de talentos locales. La selección caribeña aporta energía, motivación y factor sorpresa, ingredientes que podrían complicar a los favoritos y generar emociones inesperadas en el torneo. Moreira destacó que, aunque carecen de la experiencia de Alemania o Costa de Marfil, la ilusión de los jugadores y su preparación pueden dar resultados sorprendentes.
+<br><br>
+En síntesis, el Grupo E combina tradición, talento exportado e ilusión de debutantes. La combinación de jerarquía alemana, experiencia africana y motivación caribeña promete partidos intensos y resultados imprevisibles, haciendo de este grupo uno de los más atractivos y competitivos del Mundial 2026.
+<br><br>
+        
+        
+        </div>
+
+
+
+
+
+        <div class="w-full lg:w-2/6 h-auto p-2.5 relative">
+          
+
+
+            <div class="w-full  h-52" > <Videostream /></div>
+            <Rfnoticiasenvivo />
+<div class="" style="position: sticky; top: 0 ;">
+  <Titulos titulo="Otras Entrevistas" descripcion="Descubre más entrevistas exclusivas con protagonistas de la actualidad, análisis directos y voces que marcan la agenda informativa en Radio Forever." />
+
+              <EntrevistaList />
+          </div>
+        </div>
+        
+    
+    
+    
+    
+    
+        </div>
+       
+    </div>
+
+
+</Layout>

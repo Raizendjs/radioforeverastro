@@ -1,0 +1,481 @@
+---
+// src/components/StreamingComponent.astro
+interface Props {
+  streamUrl?: string;
+  streamTitle?: string;
+  showChat?: boolean;
+}
+
+const { 
+  streamUrl = "https://makrodigital.com/makrostreaming/foreverradio/",
+  streamTitle = "Transmisión en Vivo",
+  showChat = true
+} = Astro.props;
+---
+
+<!-- Contenedor principal -->
+<div class="streaming-component flex flex-col lg:flex-row h-full">
+  <!-- Sección del stream -->
+  <div class="flex-1 flex flex-col  min-h-100 lg:min-h-200">
+    <!-- Encabezado del stream -->
+    <div class="flex items-center justify-between p-4 bg-black/80 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 px-3 py-1 bg-blue-600 rounded-full">
+          <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+          <span class="text-sm font-medium text-gray-50">EN VIVO</span>
+        </div>
+        <div class="text-sm text-gray-300" id="viewerCount">Cargando...</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button 
+          onclick="Streaming.toggleFullscreen()" 
+          class="p-2 text-gray-400 hover:text-white"
+          title="Pantalla completa"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Contenedor del video -->
+    <div class="relative flex-1 bg-black">
+      <!-- Estado de carga -->
+      <div id="streamLoading" class="absolute inset-0 flex items-center justify-center z-10 bg-black">
+        <div class="text-center">
+          <div class="loader mx-auto mb-4"></div>
+          <p class="text-gray-400">Cargando transmisión...</p>
+        </div>
+      </div>
+      
+      <!-- Iframe de la transmisión -->
+
+      <div class="w-full h-75 lg:h-178  bg-red-300  ">
+      <iframe
+        id="streamFrame"
+        src={streamUrl}
+        class="absolute inset-0 w-full h-full border-0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        onload="Streaming.hideLoading()"
+      ></iframe>
+    </div>
+
+    </div>
+    
+    <!-- Información del stream -->
+    <div class="p-4 bg-black border-t border-gray-800">
+      <h3 class="font-medium text-lg mb-1 text-white" id="streamTitleDisplay">{streamTitle}</h3>
+      <p class="text-sm text-gray-500" id="streamInfo">Transmisión en vivo</p>
+    </div>
+  </div>
+  
+  <!-- Chat (condicional) -->
+  {showChat && (
+    <div class="w-full lg:w-156 border-t lg:border-t-0 lg:border-l border-gray-800  bg-gray-800 flex flex-col">
+      <!-- Encabezado del chat -->
+      <div class="p-4 border-b border-gray-800 bg-blue-950">
+        <h3 class="font-medium text-lg text-white">Chat en Vivo</h3>
+        <div class="text-sm text-gray-400 mt-1 flex items-center gap-2">
+          <span id="chatUserStatus">Invitado</span>
+          <span>•</span>
+          <span id="messageCount">0 mensajes</span>
+        </div>
+      </div>
+      
+      <!-- Mensajes -->
+      <div id="chatMessages" class="flex-1 p-4 overflow-y-auto chat-scroll">
+        <div class="text-center text-gray-500 italic py-8">
+          ¡Sé el primero en enviar un mensaje!
+        </div>
+      </div>
+      
+      <!-- Entrada de chat -->
+      <div class="p-4 border-t border-gray-700 bg-gray-800 space-y-3">
+        <div>
+          <input
+            type="text"
+            id="chatUsername"
+            placeholder="Tu nombre"
+            class="w-full px-4 py-2 text-white bg-gray-900 border border-gray-700 rounded text-sm focus:outline-none focus:border-gray-600"
+            maxlength="20"
+          />
+        </div>
+        <div class="flex">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Escribe un mensaje..."
+            class="flex-1 px-4 py-3 text-white bg-gray-900 border border-gray-700 rounded-l text-sm focus:outline-none focus:border-gray-600"
+            maxlength="200"
+          />
+          <button
+            onclick="Streaming.sendMessage()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-r text-sm font-medium"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
+</div>
+
+<!-- Scripts y estilos -->
+<script is:inline>
+// Namespace para evitar conflictos
+const Streaming = (() => {
+  // Estado
+  let messages = [];
+  let username = '';
+  let isFullscreen = false;
+  
+  // Inicializar
+  function init() {
+    // Cargar nombre de usuario
+    username = localStorage.getItem('stream_username') || '';
+    if (username) {
+      document.getElementById('chatUsername').value = username;
+      updateUserStatus();
+    }
+    
+    // Cargar mensajes
+    loadMessages();
+    
+    // Simular espectadores
+    updateViewerCount();
+    setInterval(updateViewerCount, 15000);
+    
+    // Configurar eventos
+    setupEvents();
+    
+    // Ocultar loading después de 5 segundos (fallback)
+    setTimeout(hideLoading, 5000);
+    
+    console.log('Streaming component initialized');
+  }
+  
+  // Configurar eventos
+  function setupEvents() {
+    const usernameInput = document.getElementById('chatUsername');
+    const chatInput = document.getElementById('chatInput');
+    
+    // Guardar nombre al cambiar
+    if (usernameInput) {
+      usernameInput.addEventListener('change', function() {
+        if (this.value.trim()) {
+          username = this.value.trim();
+          localStorage.setItem('stream_username', username);
+          updateUserStatus();
+          addSystemMessage(`${username} se ha unido al chat`);
+        }
+      });
+    }
+    
+    // Enviar mensaje con Enter
+    if (chatInput) {
+      chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+    }
+  }
+  
+  // Actualizar contador de espectadores
+  function updateViewerCount() {
+    const viewerCount = document.getElementById('viewerCount');
+    if (viewerCount) {
+      const base = 1000;
+      const change = Math.floor(Math.random() * 41) - 20; // -20 a +20
+      const viewers = Math.max(base + change, 800);
+      viewerCount.textContent = `${viewers.toLocaleString()} espectadores`;
+    }
+  }
+  
+  // Pantalla completa
+  function toggleFullscreen() {
+    const elem = document.documentElement;
+    
+    if (!isFullscreen) {
+      if (elem.requestFullscreen) elem.requestFullscreen();
+      else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+      else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+      isFullscreen = true;
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      else if (document.msExitFullscreen) document.msExitFullscreen();
+      isFullscreen = false;
+    }
+  }
+  
+  // Ocultar loading
+  function hideLoading() {
+    const loading = document.getElementById('streamLoading');
+    if (loading) {
+      loading.style.display = 'none';
+    }
+  }
+  
+  // Actualizar estado del usuario
+  function updateUserStatus() {
+    const status = document.getElementById('chatUserStatus');
+    if (status) {
+      status.textContent = username || 'Invitado';
+    }
+  }
+  
+  // Enviar mensaje
+  function sendMessage() {
+    // Verificar nombre
+    if (!username) {
+      const nameInput = document.getElementById('chatUsername');
+      const name = nameInput ? nameInput.value.trim() : '';
+      
+      if (!name) {
+        alert('Por favor, escribe tu nombre primero');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      
+      username = name;
+      localStorage.setItem('stream_username', username);
+      updateUserStatus();
+    }
+    
+    // Obtener mensaje
+    const chatInput = document.getElementById('chatInput');
+    if (!chatInput) return;
+    
+    const message = chatInput.value.trim();
+    if (!message) return;
+    
+    // Crear mensaje
+    const newMessage = {
+      user: username,
+      message: message,
+      time: getCurrentTime(),
+      isCurrentUser: true
+    };
+    
+    // Agregar al chat
+    addMessageToChat(newMessage);
+    
+    // Guardar
+    saveMessage(newMessage);
+    
+    // Limpiar input
+    chatInput.value = '';
+    chatInput.focus();
+    
+    // Actualizar contador
+    updateMessageCount();
+  }
+  
+  // Agregar mensaje al chat
+  function addMessageToChat(msg) {
+    const chatContainer = document.getElementById('chatMessages');
+    if (!chatContainer) return;
+    
+    // Remover placeholder si existe
+    if (chatContainer.children.length === 1 && 
+        chatContainer.children[0].classList.contains('text-center')) {
+      chatContainer.innerHTML = '';
+    }
+    
+    // Crear elemento
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'mb-4 last:mb-0';
+    
+    messageDiv.innerHTML = `
+      <div class="flex items-start gap-2">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline gap-2">
+            <span class="font-medium text-sm ${msg.isCurrentUser ? 'text-blue-400' : 'text-gray-300'}">
+              ${msg.user}${msg.isCurrentUser ? ' <span class="text-xs bg-blue-600 text-white px-1 rounded">Tú</span>' : ''}
+            </span>
+            <span class="text-xs text-gray-500">${msg.time}</span>
+          </div>
+          <div class="text-gray-200 text-sm mt-1 break-words">${escapeHtml(msg.message)}</div>
+        </div>
+      </div>
+    `;
+    
+    chatContainer.appendChild(messageDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    
+    messages.push(msg);
+  }
+  
+  // Agregar mensaje de sistema
+  function addSystemMessage(text) {
+    const chatContainer = document.getElementById('chatMessages');
+    if (!chatContainer) return;
+    
+    if (chatContainer.children.length === 1 && 
+        chatContainer.children[0].classList.contains('text-center')) {
+      chatContainer.innerHTML = '';
+    }
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'mb-4 text-center';
+    messageDiv.innerHTML = `<span class="text-xs text-gray-500 italic">${text}</span>`;
+    
+    chatContainer.appendChild(messageDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+  
+  // Guardar mensaje
+  function saveMessage(msg) {
+    try {
+      let savedMessages = JSON.parse(localStorage.getItem('stream_messages') || '[]');
+      savedMessages.push(msg);
+      
+      // Limitar a 100 mensajes
+      if (savedMessages.length > 100) {
+        savedMessages = savedMessages.slice(-100);
+      }
+      
+      localStorage.setItem('stream_messages', JSON.stringify(savedMessages));
+    } catch (e) {
+      console.error('Error saving message:', e);
+    }
+  }
+  
+  // Cargar mensajes
+  function loadMessages() {
+    try {
+      const savedMessages = JSON.parse(localStorage.getItem('stream_messages') || '[]');
+      
+      if (savedMessages.length > 0) {
+        const chatContainer = document.getElementById('chatMessages');
+        if (chatContainer) {
+          chatContainer.innerHTML = '';
+          
+          savedMessages.forEach(msg => {
+            addMessageToChat(msg);
+          });
+          
+          messages = savedMessages;
+          updateMessageCount();
+        }
+      }
+    } catch (e) {
+      console.error('Error loading messages:', e);
+    }
+  }
+  
+  // Actualizar contador de mensajes
+  function updateMessageCount() {
+    const countElement = document.getElementById('messageCount');
+    if (countElement) {
+      countElement.textContent = `${messages.length} mensajes`;
+    }
+  }
+  
+  // Funciones utilitarias
+  function getCurrentTime() {
+    const now = new Date();
+    return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+  }
+  
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  // Métodos públicos
+  return {
+    init,
+    toggleFullscreen,
+    hideLoading,
+    sendMessage,
+    clearChat: function() {
+      if (confirm('¿Limpiar todo el chat?')) {
+        localStorage.removeItem('stream_messages');
+        const chatContainer = document.getElementById('chatMessages');
+        if (chatContainer) {
+          chatContainer.innerHTML = '<div class="text-center text-gray-500 italic py-8">¡Sé el primero en enviar un mensaje!</div>';
+        }
+        messages = [];
+        updateMessageCount();
+      }
+    },
+    reloadStream: function() {
+      const iframe = document.getElementById('streamFrame');
+      const loading = document.getElementById('streamLoading');
+      
+      if (loading) {
+        loading.style.display = 'flex';
+        loading.innerHTML = `
+          <div class="text-center">
+            <div class="loader mx-auto mb-4"></div>
+            <p class="text-gray-400">Recargando transmisión...</p>
+          </div>
+        `;
+      }
+      
+      if (iframe) {
+        iframe.src = iframe.src;
+      }
+    }
+  };
+})();
+
+// Inicializar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
+  Streaming.init();
+});
+
+// Manejar salida de pantalla completa
+document.addEventListener('fullscreenchange', () => {
+  Streaming.isFullscreen = !!document.fullscreenElement;
+});
+document.addEventListener('webkitfullscreenchange', () => {
+  Streaming.isFullscreen = !!document.webkitFullscreenElement;
+});
+</script>
+
+<style is:inline>
+.streaming-component {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: #e53935;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+</style>

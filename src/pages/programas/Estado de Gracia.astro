@@ -1,0 +1,117 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Titulos from "../../components/Titulos.astro";
+import Videostream from "../../components/Videostream.astro";
+import Rfnoticiasenvivo from "../../components/Rfnoticiasenvivo.astro";
+import ProgramasList from "../../components/ProgramasList.astro";
+---
+
+<Layout title="Programación Radio Forever 92.5 FM ">
+    <div class="w-full md:max-w-10/12 h-full m-auto py-2 sm:py-8 lg:py-12">
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            <div
+                class="w-full lg:w-4/6 border-gray-50 border p-5 gap-4 rounded-s-3xl lg:sticky lg:top-25 self-start"
+            >
+                <img
+                    class="w-full"
+                    src="https://www.radioforever925.com/wp-content/uploads/2026/01/image-31-13.webp"
+                    alt=""
+                />
+
+                <Titulos titulo="Estado de Gracia" />
+
+                <div class="p-3 text-justify">
+                    <p>
+                        Es un podcast radial con un concepto juvenil de
+                        empoderamiento, salud mental, liderazgo e innovación. El
+                        género es Infotainment (informativo y entretenido) con
+                        un tinte de emotividad que dejarán como resultado una
+                        conversación amena que busca cautivar a su audiencia
+                        desde un punto de vista humano realzando su carácter.
+                    </p>
+                </div>
+
+                <!--<div class="w-full p-3 flex flex-row gap-4">
+                    <div class="w-full lg:w-1/12">
+                        <img
+                            class="w-6 m-auto"
+                            src="../../public/clock-seven-svgrepo-com.svg"
+                            alt=""
+                        />
+                    </div>
+                    <div class="w-full lg:w-11/12">
+                        <p>De Lunes a Viernes 16:00 a 17:00</p>
+                    </div>
+                </div> -->
+            </div>
+
+            <div
+                class="w-full lg:w-2/6 p-4 border-gray-50 border rounded-s-3xl"
+            >
+                <div class="w-full h-60">
+                    <!-- Contenedor para el video -->
+                    <Videostream />
+                </div>
+                <Rfnoticiasenvivo />
+                <Titulos titulo="Programas Similares" />
+
+                <ProgramasList
+                    titulo="Informativo Forever"
+                    text="Forever es tu espacio informativo confiable, donde la verdad y la actualidad se encuentran. Cubrimos las noticias más relevantes con objetividad y compromiso."
+                    href="/programas/Informativoforever"
+                    img="https://www.radioforever925.com/wp-content/uploads/2025/03/image-3.webp"
+                />
+
+                <ProgramasList
+                    titulo="La verdad"
+                    text="La verdad sólo la verdad y nada más que la verdad. Con rigor Profesional, tres horas de NOTICIAS, y contexto para empezar bien el día."
+                    href="/programas/LaVerdad"
+                    img="https://www.radioforever925.com/wp-content/uploads/2026/01/image-30-10.webp"
+                />
+
+                <ProgramasList
+                    titulo="Lo que usted quiere oir"
+                    text="Un programa con estilo diferente, donde podrán informarse de temas actuales: familia, nutrición, salud, deportes, estudios y más."
+                    href="/programas/Lo que usted quiere oir"
+                    img="https://www.radioforever925.com/wp-content/uploads/2026/01/SILVIO-CLAQUETAS-YOUTUBE-12.webp"
+                />
+
+                <ProgramasList
+                    titulo="Fútbol Show"
+                    text="Espacio de 60 minutos con toda la actualidad del fútbol nacional e internacional, análisis, debates e invitados especiales."
+                    href="/programas/FutbolShow"
+                    img="https://www.radioforever925.com/wp-content/uploads/2025/04/Plantillas-de-youtube-10.png"
+                />
+
+                 <ProgramasList
+                    titulo="Al borde de la noche"
+                    text="Espacio de 120 minutos de información, con las noticias que se geenran durante el día a nivel país y el mundo, con invitados para tratar los temas de coyuntura."
+                    href="/programas/Al borde de la noche"
+                    img="https://www.radioforever925.com/wp-content/uploads/2025/05/portada-yt-y-tv-alborde.png"
+                /> 
+
+               <!-- 
+                <ProgramasList
+                    titulo="Estado de Gracia"
+                    text="Es un podcast radial con un concepto juvenil de empoderamiento, salud mental, liderazgo e innovación."
+                    href="/programas/Estado de Gracia"
+                    img="https://www.radioforever925.com/wp-content/uploads/2026/01/image-31-13.webp"
+                />-->
+
+                <ProgramasList
+                    titulo="Kapital inicial  "
+                    text="Sintonízanos todos los miércoles, de 14h00 a 15h00, y entérate de las noticias más relevantes del mundo económico a nivel nacional."
+                    href="/programas/Kapital inicial"
+                    img="https://www.radioforever925.com/wp-content/uploads/2026/01/SILVIO-CLAQUETAS-YOUTUBE-13.webp"
+                />
+
+                <ProgramasList
+                    titulo="Money Coach"
+                    text="Sintonízanos todos los miércoles, de 20h30 a 21h30, y entérate de las noticias más relevantes del mundo económico a nivel nacional."
+                    href="/programas/MoneyCoach"
+                    img="https://www.radioforever925.com/wp-content/uploads/2026/01/SILVIO-CLAQUETAS-YOUTUBE-14-1.webp"
+                />
+            </div>
+        </div>
+    </div>
+</Layout>

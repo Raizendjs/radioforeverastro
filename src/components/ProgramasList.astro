@@ -1,0 +1,35 @@
+---
+const { titulo,text,href,img} = Astro.props;
+
+---
+
+<a href={href}>
+<div class="w-full  h-auto m-auto flex flex-col lg:flex-row  border-gray-50 border p-2  gap-4">
+
+ 
+    <div class="w-full lg:w-4/6 h-auto justify-center items-center ">
+        <!-- Contenido del div de 60% -->
+        <h3 class="text-2xl font-light mt-1.5 mb-1.5" >{titulo}
+
+
+        </h3>
+
+        <p class="text-sm">{text}</p>
+       
+        <br>
+          
+          <a class=" text-xs  font-semibold  " href={href}><button> más información </button></a>
+        
+        </div>
+   
+    <div class="w-full  lg:w-3/6 ">
+      <img class="w-full h-auto mt-4" src={img} alt="">
+      
+      
+      
+      
+      
+      <img/>
+      
+      </div></a>
+

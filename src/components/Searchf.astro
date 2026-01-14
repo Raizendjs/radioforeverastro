@@ -1,0 +1,193 @@
+---
+// /src/components/Searchf.astro
+// Componente de búsqueda full-width para Astro.
+// Props opcionales:
+// - items: array de posts { title, url, excerpt?, content?, tags? }
+// Si no se pasa `items` el componente intentará cargar /search.json
+const { items = null } = Astro.props;
+const embeddedJSON = JSON.stringify(items ?? []);
+---
+<style>
+    .search-full {
+        width: 100%;
+        box-sizing: border-box;
+        z-index: 5;
+        
+        background: transparent;
+    }
+
+    /* contenedor central */
+    .search-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+       
+        margin: 0 auto;
+        padding: 0 12px;
+    }
+
+    /* wrapper relativo para posicionar la lupa dentro del input */
+    .search-input-wrap {
+        position: relative;
+        flex: 1;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 12px 44px 12px 14px; /* espacio a la derecha para la lupa */
+        border: 1px solid #e6edf3;
+        border-radius: 10px;
+        font-size: 16px;
+        outline: none;
+        background: #fff;
+        color: #0b1220; /* texto oscuro para mejor contraste */
+        box-shadow: 0 1px 2px rgba(11,18,32,0.04);
+        transition: box-shadow 0.12s, border-color 0.12s;
+    }
+
+    .search-input:focus {
+        border-color: #6ea8ff;
+        box-shadow: 0 6px 18px rgba(30,90,240,0.08);
+    }
+
+    /* botón lupa dentro del input */
+    .search-btn {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 36px;
+        width: 36px;
+        padding: 0;
+        border-radius: 8px;
+        border: none;
+        background: #0070f3;
+        color: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,112,243,0.15);
+    }
+
+    .search-btn:hover { filter: brightness(0.95); }
+    .search-btn svg { width: 18px; height: 18px; stroke: currentColor; }
+
+    /* resultados */
+    .results {
+        margin-top: 12px;
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 12px;
+    }
+    .result-item {
+        display: block;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #f0f3f6;
+        margin-bottom: 8px;
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+    }
+    .result-title { font-weight: 700; margin-bottom: 6px; color: #0b1220; }
+    .result-excerpt { color: #444; font-size: 14px; }
+
+    @media (max-width: 600px) {
+        .search-wrap { padding: 0 6px; }
+        .search-btn { height: 34px; width: 34px; right: 4px; }
+        .search-input { padding-right: 42px; }
+    }
+</style>
+
+<div class="search-full" role="search" aria-label="Buscador Radio Forever Tec">
+    <div class="search-wrap">
+        <div class="search-input-wrap">
+            <input id="search-input" class="search-input" type="search"
+                placeholder="Busca en Radio Forever Tec..." aria-label="Buscar en el blog"/>
+            <button id="search-btn" class="search-btn" aria-label="Buscar" title="Buscar" type="button">
+                <!-- icono lupa -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="search-results" class="results" aria-live="polite"></div>
+</div>
+
+<script type="module" is:inline>
+    const EMBEDDED = {embeddedJSON};
+    async function loadItems(){
+        if (EMBEDDED && EMBEDDED.length) return EMBEDDED;
+        try {
+            const r = await fetch('/search.json', {cache: 'no-store'});
+            if (!r.ok) return [];
+            return await r.json();
+        } catch (e) {
+            return [];
+        }
+    }
+
+    const normalize = s => (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    function renderResults(list, container){
+        if (!list.length) {
+            container.innerHTML = '<div class="result-item">No se encontraron resultados.</div>';
+            return;
+        }
+        container.innerHTML = list.map(item =>
+            `<a class="result-item" href="${item.url}" rel="noopener">
+                 <div class="result-title">${item.title}</div>
+                 <div class="result-excerpt">${(item.excerpt || item.content || '').slice(0,180)}</div>
+             </a>`
+        ).join('');
+    }
+
+    (async () => {
+        const input = document.getElementById('search-input');
+        const btn = document.getElementById('search-btn');
+        const results = document.getElementById('search-results');
+        const items = await loadItems();
+
+        const search = (q) => {
+            const qn = normalize(q).trim();
+            if (!qn) { results.innerHTML = ''; return; }
+            const filtered = items.filter(it => {
+                const hay = [
+                    normalize(it.title),
+                    normalize(it.excerpt),
+                    normalize(it.content),
+                    ...(it.tags||[]).map(t=>normalize(t))
+                ].join(' ');
+                return hay.includes(qn);
+            }).slice(0, 20);
+            renderResults(filtered, results);
+        };
+
+        // debounce simple
+        let t;
+        input.addEventListener('input', (e) => {
+            clearTimeout(t);
+            t = setTimeout(()=> search(e.target.value), 250);
+        });
+
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            search(input.value);
+            input.focus();
+        });
+
+        // Enter key
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                search(input.value);
+            }
+        });
+    })();
+</script>

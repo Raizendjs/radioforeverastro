@@ -1,0 +1,222 @@
+
+    <style>
+        .error-message {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .success-message {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+        
+        .form-group {
+            transition: all 0.3s ease;
+        }
+        
+        .form-group:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+    <div class="w-full max-w-9/12 m-auto"> <!-- Aumentado a max-w-5xl para más ancho -->
+        <!-- Tarjeta del formulario -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="md:flex">
+                <!-- Lado izquierdo - Título y descripción -->
+                <div class="md:w-2/5 bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-10 md:p-12 flex flex-col justify-center">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-bold mb-4">Contáctanos</h1>
+                        <p class="text-lg text-blue-100 mb-6">
+                            ¿Tienes preguntas, comentarios o necesitas asistencia? Estamos aquí para ayudarte. 
+                            Completa el formulario y nuestro equipo te responderá en menos de 24 horas.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-white/20 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Respuesta rápida</h3>
+                                <p class="text-blue-100">Te responderemos en menos de 24 horas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center mb-6">
+                            <div class="bg-white/20 p-3 rounded-full mr-4">
+                                <i class="fas fa-shield-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Datos seguros</h3>
+                                <p class="text-blue-100">Tu información está protegida y es confidencial</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="bg-white/20 p-3 rounded-full mr-4">
+                                <i class="fas fa-headset text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Soporte personalizado</h3>
+                                <p class="text-blue-100">Atención dedicada para resolver tus dudas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lado derecho - Formulario -->
+                <div class="md:w-3/5 p-8 md:p-12">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Envíanos un mensaje</h2>
+                        <p class="text-gray-600">Todos los campos marcados con * son obligatorios</p>
+                    </div>
+                    
+                    <form id="contactForm" class="space-y-6">
+                        <!-- Primera fila: Nombre y Email -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Nombre -->
+                            <div class="form-group">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-user mr-2 text-blue-500"></i>Nombre completo *
+                                </label>
+                                <input type="text" id="name" name="name" 
+                                       class="form-input w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none transition-colors"
+                                       placeholder="Tu nombre completo">
+                                <div id="nameError" class="error-message text-red-500 text-sm mt-2 font-medium"></div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-envelope mr-2 text-blue-500"></i>Correo electrónico *
+                                </label>
+                                <input type="email" id="email" name="email" 
+                                       class="form-input w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none transition-colors"
+                                       placeholder="ejemplo@correo.com">
+                                <div id="emailError" class="error-message text-red-500 text-sm mt-2 font-medium"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Segunda fila: Teléfono y Asunto -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Teléfono -->
+                            <div class="form-group">
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-phone mr-2 text-blue-500"></i>Teléfono (opcional)
+                                </label>
+                                <input type="tel" id="phone" name="phone" 
+                                       class="form-input w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none transition-colors"
+                                       placeholder="Ej: +1 (555) 123-4567">
+                            </div>
+                            
+                            <!-- Asunto -->
+                            <div class="form-group">
+                                <label for="subject" class="block text-gray-700 font-medium mb-2">
+                                    <i class="fas fa-tag mr-2 text-blue-500"></i>Asunto *
+                                </label>
+                                <select id="subject" name="subject" 
+                                        class="form-input w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none transition-colors appearance-none">
+                                    <option value="" disabled selected>Selecciona un asunto</option>
+                                    <option value="consulta">Consulta general</option>
+                                    <option value="soporte">Soporte técnico</option>
+                                    <option value="ventas">Información de productos</option>
+                                    <option value="cotizacion">Solicitud de cotización</option>
+                                    <option value="trabajo">Oportunidades de trabajo</option>
+                                    <option value="queja">Queja o sugerencia</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <div id="subjectError" class="error-message text-red-500 text-sm mt-2 font-medium"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tercera fila: Mensaje (ancho completo) -->
+                        <div class="form-group">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">
+                                <i class="fas fa-comment-dots mr-2 text-blue-500"></i>Mensaje *
+                            </label>
+                            <textarea id="message" name="message" rows="5" 
+                                      class="form-input w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none transition-colors resize-none"
+                                      placeholder="Describe en detalle tu consulta, pregunta o comentario..."></textarea>
+                            <div class="flex justify-between items-center mt-1">
+                                <div id="messageError" class="error-message text-red-500 text-sm font-medium"></div>
+                                <div id="charCount" class="text-gray-500 text-sm">0/500 caracteres</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Checkbox de privacidad -->
+                        <div class="form-group">
+                            <div class="flex items-start">
+                                <input type="checkbox" id="privacy" name="privacy" class="mt-1 mr-3 h-5 w-5 text-blue-600 rounded">
+                                <label for="privacy" class="text-gray-700">
+                                    He leído y acepto la <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">política de privacidad</a> *
+                                </label>
+                            </div>
+                            <div id="privacyError" class="error-message text-red-500 text-sm mt-2 font-medium"></div>
+                        </div>
+                        
+                        <!-- Botón de envío -->
+                        <div class="pt-4">
+                            <button type="submit" id="submitBtn" 
+                                    class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold py-4 px-6 rounded-xl hover:from-blue-700 hover:to-indigo-800 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                                <span id="submitText" class="flex items-center justify-center">
+                                    <i class="fas fa-paper-plane mr-3"></i> Enviar mensaje
+                                </span>
+                                <span id="submitLoading" class="hidden items-center justify-center">
+                                    <i class="fas fa-spinner fa-spin mr-3"></i> Enviando tu mensaje...
+                                </span>
+                            </button>
+                        </div>
+                        
+                        <!-- Mensaje de éxito -->
+                        <div id="successMessage" class="success-message hidden">
+                            <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-l-4 border-green-500 p-6 rounded-lg shadow-md">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-check-circle text-green-500 text-3xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-green-800 font-bold text-xl mb-1">¡Mensaje enviado con éxito!</h3>
+                                        <p class="text-green-700">
+                                            Hemos recibido tu mensaje correctamente. Nuestro equipo se pondrá en contacto contigo en un plazo máximo de 24 horas.
+                                        </p>
+                                        <p class="text-green-600 text-sm mt-2">
+                                            <i class="fas fa-info-circle mr-1"></i> 
+                                            Recibirás un correo de confirmación en tu bandeja de entrada.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Información adicional -->
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="flex flex-wrap items-center justify-between text-sm text-gray-600">
+                            <div>
+                                <i class="fas fa-lock mr-1"></i> Tu información está protegida con encriptación SSL
+                            </div>
+                            <div>
+                                <i class="fas fa-question-circle mr-1"></i> ¿Necesitas ayuda? <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Contáctanos por teléfono</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../utils/from.js" >
+        
+    </script>

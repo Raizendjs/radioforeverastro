@@ -1,0 +1,321 @@
+
+---
+// Componente Astro para lista de reproducción horizontal minimalista
+// Solo necesitas proporcionar los IDs de YouTube
+
+// DATOS DE TUS VIDEOS - ¡AHORA MÁS SIMPLE!
+const videoData = [
+  { youtubeId: "XttSITOmT9M" },
+  { youtubeId: "Y2zHJ9Kqh1A" },
+  { youtubeId: "WoMcbZ2DX0w" },
+  { youtubeId: "IlMzGLrvz4w" },
+  { youtubeId: "sGfdpRF2Oc0" },
+  { youtubeId: "_XQgCQ11F2U" },
+  { youtubeId: "VL50TX2GWRs" },
+  { youtubeId: "vOoAyYd_zI0" },
+  { youtubeId: "huq3J-RtPiY" },
+  { youtubeId: "dyFA04IE_3A" },
+  { youtubeId: "IlMzGLrvz4w" },
+  { youtubeId: "F32G-pvB8I0" },
+  // ¡AGREGA MÁS VIDEOS AQUÍ SOLO CON EL ID!
+];
+
+// Título de la playlist
+const playlistTitle = "Programas";
+
+// Configuración automática
+const videos = videoData.map((item, index) => {
+  return {
+    id: index + 1,
+    title: "Video de YouTube " + (index + 1),
+    description: "Descripción del video",
+    duration: "10:00",
+    date: new Date().toLocaleDateString('es-ES', { 
+      day: 'numeric', 
+      month: 'short', 
+      year: 'numeric' 
+    }),
+    youtubeId: item.youtubeId,
+    thumbnail: `https://img.youtube.com/vi/${item.youtubeId}/maxresdefault.jpg`,
+    fallbackThumbnail: `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`,
+  };
+});
+
+const fallbackImage = "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
+---
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function() {
+    const playlistContainer = document.getElementById('playlist-container');
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+    const modal = document.getElementById('video-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const youtubeIframe = document.getElementById('youtube-iframe');
+    
+    // Botones de scroll
+    if (scrollLeftBtn && playlistContainer) {
+      scrollLeftBtn.addEventListener('click', () => {
+        playlistContainer.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+    }
+    
+    if (scrollRightBtn && playlistContainer) {
+      scrollRightBtn.addEventListener('click', () => {
+        playlistContainer.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+    }
+    
+    // Función para abrir modal
+    function openModal(youtubeId, title, description) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-description').textContent = description;
+      
+      if (youtubeIframe) {
+        youtubeIframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+      }
+      
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    
+    // Eventos para botones de play y tarjetas
+    document.querySelectorAll('.video-card').forEach(card => {
+      const playButton = card.querySelector('.play-button');
+      const youtubeId = card.dataset.youtubeId;
+      const title = card.dataset.title;
+      const description = card.dataset.description;
+      
+      if (playButton) {
+        playButton.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openModal(youtubeId, title, description);
+        });
+      }
+      
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('.play-button')) {
+          openModal(youtubeId, title, description);
+        }
+      });
+    });
+    
+    // Cerrar modal
+    function closeModal() {
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+      // Detener el video
+      if (youtubeIframe) {
+        youtubeIframe.src = "";
+      }
+    }
+    
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeModal);
+    }
+    
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+    
+    // Manejo de errores en imágenes
+    document.querySelectorAll('.video-card img').forEach(img => {
+      img.addEventListener('error', function() {
+        if (this.dataset.fallback) {
+          this.src = this.dataset.fallback;
+        } else {
+          this.src = '<%= fallbackImage %>';
+        }
+      });
+    });
+    
+    // Indicador de scroll
+    function updateScrollIndicator() {
+      const scrollIndicator = document.getElementById('scroll-indicator');
+      if (!playlistContainer || !scrollIndicator) return;
+      
+      const scrollableWidth = playlistContainer.scrollWidth - playlistContainer.clientWidth;
+      const scrollPosition = playlistContainer.scrollLeft;
+      
+      if (scrollableWidth > 0) {
+        const scrollPercentage = (scrollPosition / scrollableWidth) * 100;
+        scrollIndicator.style.width = `${100 - scrollPercentage}%`;
+      } else {
+        scrollIndicator.style.width = '100%';
+      }
+    }
+    
+    // Inicializar scroll indicator
+    updateScrollIndicator();
+    
+    if (playlistContainer) {
+      playlistContainer.addEventListener('scroll', updateScrollIndicator);
+    }
+    
+    window.addEventListener('resize', updateScrollIndicator);
+  });
+</script>
+
+<style is:global>
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .video-card {
+    transition: all 0.3s ease;
+  }
+  
+  .video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .modal-overlay {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+  }
+  
+  .youtube-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+  }
+  
+  @media (max-width: 768px) {
+    .youtube-iframe {
+      min-height: 300px;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .youtube-iframe {
+      min-height: 250px;
+    }
+    
+    .video-card {
+      width: 280px;
+    }
+  }
+</style>
+
+<div class="font-sans">
+  <div class="container mx-auto px-4 py-6">
+    <!-- Encabezado de la playlist -->
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h2 class="text-xl font-light text-gray-800">{playlistTitle}</h2>
+        <p class="text-sm text-gray-500 mt-1">
+          <span id="video-count">{videos.length}</span> videos disponibles
+        </p>
+      </div>
+      <div class="flex space-x-2">
+        <!-- Botón de scroll izquierdo -->
+        <button id="scroll-left" class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <!-- Botón de scroll derecho -->
+        <button id="scroll-right" class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Contenedor de la lista de videos -->
+    <div class="relative">
+      <div id="playlist-container" class="flex overflow-x-auto scrollbar-hide pb-6 space-x-6">
+        {videos.map(video => (
+          <div 
+            class="video-card flex-shrink-0 w-64 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm cursor-pointer"
+            data-youtube-id={video.youtubeId}
+            data-title={video.title}
+            data-description={video.description}
+          >
+            <div class="relative">
+              <img 
+                src={video.thumbnail}
+                data-fallback={video.fallbackThumbnail}
+                alt={video.title} 
+                class="w-full h-36 object-cover video-thumbnail"
+                loading="lazy"
+              />
+              <div class="absolute bottom-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
+                {video.duration}
+              </div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-light text-gray-800 mb-1 line-clamp-2" style="height: 3rem;">{video.title}</h4>
+              <div class="flex justify-between items-center text-xs text-gray-500">
+                <span class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  {video.date}
+                </span>
+                <button class="play-button p-2 rounded-full hover:bg-gray-100 transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <!-- Indicador de scroll -->
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-gray-100">
+        <div id="scroll-indicator" class="h-full bg-gray-300 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal para reproducir video -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden modal-overlay flex items-center justify-center p-4">
+    <div class="relative w-full max-w-4xl bg-white rounded-lg shadow-xl border border-gray-200">
+      <button id="close-modal" class="absolute -top-10 right-0 text-gray-500 hover:text-gray-700 z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="p-2 md:p-4">
+        <!-- Reproductor de YouTube -->
+        <div class="aspect-video w-full rounded overflow-hidden mb-4">
+          <iframe 
+            id="youtube-iframe"
+            class="youtube-iframe"
+            src=""
+            title="Reproductor de YouTube"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <h3 id="modal-title" class="text-xl font-light text-gray-800 mb-2 px-2"></h3>
+        <p id="modal-description" class="text-gray-600 px-2 pb-2"></p>
+      </div>
+    </div>
+  </div>
+</div>

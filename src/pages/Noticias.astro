@@ -1,0 +1,232 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Titulos from "../components/Titulos.astro";
+import FeaturedBanner2 from "../components/FeaturedBanner2.astro";
+import Newslist from "../components/Newslist.astro";
+import Btmvermas from '../components/Btmvermas.astro';
+import Videostream from '../components/Videostream.astro';
+
+---
+
+
+<Layout title="Noticias Radio Forever 92.5 FM ">
+
+
+
+<div class=" h-full mt-10 py-6 sm:py-8 lg:py-12">
+    <div class="mx-auto max-w-screen-2xl px-4 md:px-8 ">
+
+
+    <div class="w-full h-auto p-auto mx-auto mp-auto  gap-12 flex flex-col md:flex-row max-w-full m-auto">
+        <div class="w-full md:w-1/3 h-69">
+        <Videostream />
+        
+        </div>
+        <div class="w-full md:w-2/3 h-full flex     bg-blue-300 p-4 rounded-lg mt-11">
+            <div class="flex flex-col md:flex-row  gap-3 text-center md:text-left">
+                <div class="flex">
+                    <img src="https://www.radioforever925.com/wp-content/uploads/2025/12/FOREVITO-3.webp" alt="Image" class="w-40 md:w-26 rounded-lg object-cover" />
+                </div>
+                <div class="p-1 m-2 max-w-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 lg:text-2xl">Noticias de Ecuador y del mundo</h2>
+                    <p class="text-gray-500">
+                        Lo último de las noticias de Ecuador en El Universo, encuentra noticias del mundo, noticias nacionales, opinión, política, economía, deportes, cultura y más.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      
+        
+
+
+<!-- sección Politica  -->
+
+        <Titulos  titulo="Política"/>
+
+
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            
+            <div class="w-full lg:w-3/5">
+            <!-- Contenido del div de 60% -->
+            <FeaturedBanner2 category="Política" offset={0} />
+            </div>
+            <div class="w-full lg:w-1/5">
+            <Newslist category="Política" postCount={4} offset={1} />
+            </div>
+            
+            <div class="w-full lg:w-1/5">
+                <Newslist category="Política" postCount={4} offset={5} />
+                </div>
+                
+        </div>
+
+        
+<Btmvermas  href="/Politica" text="Leeer más" />
+
+
+
+<!-- sección Politica  -->
+
+        <Titulos  titulo="Seguridad"/>
+
+
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            
+            <div class="w-full lg:w-2/6">
+            <!-- Contenido del div de 60% -->
+            <FeaturedBanner2 category="seguridad" offset={0} />
+            </div>
+            <div class="w-full lg:w-2/6">
+            <Newslist category="seguridad" postCount={4} offset={1} />
+            </div>
+            
+            
+            <div class="w-full lg:w-2/6">
+                <FeaturedBanner2 category="seguridad" offset={5} />
+                </div>
+        </div>
+
+        <Btmvermas  href="/Politica" text="Leeer más" />
+
+
+
+<!-- sección Politica  -->
+
+        <Titulos  titulo="Internacional"/>
+
+
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            
+            <div class="w-full lg:w-1/4">
+            <!-- Contenido del div de 60% -->
+            <FeaturedBanner2 category="Internacional" offset={0} />
+            </div>
+            
+
+            <div class="w-full lg:w-1/4">
+                
+                <Newslist category="seguridad" postCount={4} offset={1} /> 
+            </div>
+
+            <div class="w-full lg:w-1/4">
+                <!-- Contenido del div de 60% -->
+                <FeaturedBanner2 category="Internacional" offset={5} />
+                </div>
+
+            <div class="w-full lg:w-1/4">
+                
+                <Newslist category="Internacional" postCount={4} offset={6} />
+            </div>
+            
+            
+        </div>
+        <Btmvermas  href="/Politica" text="Leeer más" />
+
+
+        <!-- sección Politica  -->
+        <Titulos  titulo="Sucesos"/>
+
+
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            
+            <div class="w-full lg:w-2/6">
+            <!-- Contenido del div de 60% -->
+            <FeaturedBanner2 category="Sucesos" offset={0} />
+            </div>
+            <div class="w-full lg:w-2/6">
+                <!-- Contenido del div de 60% -->
+                <FeaturedBanner2 category="Sucesos" offset={1} />
+                </div>
+
+            
+            <div class="w-full lg:w-2/6">
+                <Newslist category="Sucesos" postCount={4} offset={2} />
+                
+            </div>
+           
+            
+        </div>
+
+        <Btmvermas  href="/Politica" text="Leeer más" />
+        <!-- sección Politica  -->
+
+        <Titulos  titulo="Economía"/>
+
+
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            
+            <div class="w-full lg:w-3/5">
+            <!-- Contenido del div de 60% -->
+            <FeaturedBanner2 category="Economía" offset={0} />
+            </div>
+            <div class="w-full lg:w-1/5">
+            <Newslist category="Economía" postCount={4} offset={1} />
+            </div>
+            
+            <div class="w-full lg:w-1/5">
+                <Newslist category="Economía" postCount={4} offset={5} />
+                </div>
+        </div>
+        
+        <Btmvermas  href="/Politica" text="Leeer más" />
+       
+
+        
+<!-- sección Seguridad  -->
+
+<Titulos  titulo="comunidad"/>
+
+
+<div class="flex flex-col lg:flex-row w-full gap-4">
+    
+    <div class="w-full lg:w-2/6">
+    <!-- Contenido del div de 60% -->
+    <FeaturedBanner2 category="comunidad" offset={0} />
+    </div>
+    <div class="w-full lg:w-2/6">
+    <Newslist category="comunidad" postCount={4} offset={1} />
+    </div>
+    
+    
+    <div class="w-full lg:w-2/6">
+        <FeaturedBanner2 category="comunidad" offset={5} />
+        </div>
+</div>
+
+<Btmvermas  href="/Politica" text="Leeer más" />
+
+
+
+        
+
+        
+       <!--  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
+            
+            <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:h-80">
+                <FeaturedBanner2 category="internacional" offset={0} />
+
+                
+            </div>
+          
+            <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:col-span-2 md:h-80">
+                
+                <FeaturedBanner2 category="Política" offset={0} />
+            </div>
+            
+            <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:col-span-2 md:h-80">
+                
+                <FeaturedBanner2 category="seguridad" offset={0} />
+            </div>
+            
+            <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:h-80">
+                <FeaturedBanner2 category="sucesos" offset={0} />
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+-->
+</Layout>

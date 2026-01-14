@@ -1,0 +1,390 @@
+<header style="z-index: 9999;">
+  <nav class="nav">
+    <a href="/" class="logo"><img class="w-28 h-auto" src="https://www.radioforever925.com/wp-content/uploads/2025/02/image-17.webp" alt=""></a>
+
+    <!-- Mobile menu toggle -->
+    <button id="menu-toggle" class="menu-toggle" aria-controls="nav-right" aria-expanded="false" aria-label="Abrir menú">
+      ☰
+    </button>
+
+    <div id="nav-right" class="right" role="navigation">
+      <a href="/">Inicio</a>
+
+      <details class="news-dropdown" id="news-dropdown">
+        <summary aria-haspopup="true" aria-expanded="false"> <a role="menuitem" href="/Noticias">Noticias</a></summary>
+        <div class="news-submenu" role="menu">
+          <a role="menuitem" href="/politica">Política</a>
+          <a role="menuitem" href="/internacional">Internacional</a>
+          <a role="menuitem" href="/seguridad">Seguridad</a>
+          <a role="menuitem" href="/sucesos">Sucesos</a>
+          <a role="menuitem" href="/comunidad">comunidad</a>
+          <a role="menuitem" href="/economia">Economia</a>
+          <a role="menuitem" href="/social">Social</a>
+          <a role="menuitem" href="/deporte">Deporte</a>
+          <a role="menuitem" href="/editorial">editorial</a>
+          <a role="menuitem" href="/entretenimineto">Entretenimiento</a>
+          <!-- Añadir más enlaces si hace falta -->
+        </div>
+      </details>
+
+      <a href="/entrevista">Entrevistas</a>
+      <a href="/programacion">Programación</a>
+      <a href="/Contactos">Contactos</a>
+      <button id="bt" class="mr-4 bg-red-700 text-gray-50"><a style="color: aliceblue;" href="/Envivo">En vivo</a></button>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Cambiar tema"
+      >
+        🌙
+      </button>
+    </div>
+  </nav>
+
+  <!-- Barra de progreso de scroll (fina, minimalista, azul) -->
+  <div class="scroll-progress w-full"  aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+</header>
+
+<script is:inline data-astro-transition-persist>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Theme toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    const html = document.documentElement;
+
+    if (themeBtn) {
+      const updateIcon = () => {
+        themeBtn.textContent = html.dataset.theme === "dark" ? "☀️" : "🌙";
+      };
+
+      const saved = localStorage.getItem("theme");
+      if (saved) html.dataset.theme = saved;
+
+      updateIcon();
+
+      themeBtn.addEventListener("click", () => {
+        const next = html.dataset.theme === "dark" ? "light" : "dark";
+        html.dataset.theme = next;
+        localStorage.setItem("theme", next);
+        updateIcon();
+      });
+    }
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menu-toggle");
+    const navRight = document.getElementById("nav-right");
+    if (menuBtn && navRight) {
+      const setAria = (open) => {
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      };
+
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navRight.classList.toggle("open");
+        setAria(isOpen);
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+      });
+
+      // close menu when clicking link (mobile)
+      navRight.addEventListener("click", (e) => {
+        if (e.target.tagName === "A") {
+          if (navRight.classList.contains("open")) {
+            navRight.classList.remove("open");
+            setAria(false);
+            menuBtn.textContent = "☰";
+          }
+        }
+      });
+
+      // Close on resize > breakpoint
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768 && navRight.classList.contains("open")) {
+          navRight.classList.remove("open");
+          setAria(false);
+          menuBtn.textContent = "☰";
+        }
+      });
+    }
+
+    // Submenu accessibility & sync
+    const news = document.getElementById("news-dropdown");
+    if (news) {
+      const summary = news.querySelector("summary");
+      // keep aria-expanded in sync when details toggles
+      news.addEventListener("toggle", () => {
+        summary.setAttribute("aria-expanded", news.open ? "true" : "false");
+      });
+
+      // on wide screens, ensure dropdown closed when resizing
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768 && news.open) {
+          news.open = false;
+          summary.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Scroll progress bar
+    const progressBar = document.getElementById("scroll-progress-bar");
+    if (progressBar) {
+      let ticking = false;
+      const updateProgress = () => {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const scrollable = doc.scrollHeight - doc.clientHeight;
+        const pct = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
+        progressBar.style.width = pct + "%";
+        ticking = false;
+      };
+
+      const requestUpdate = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      };
+
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+
+      // update initially (use timeout to allow layout)
+      setTimeout(updateProgress, 50);
+    }
+  });
+</script>
+
+<style data-astro-transition-persist>
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+
+  .nav {
+    max-width: 100%;
+    margin: auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+
+  .right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  button {
+    cursor: pointer;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+  }
+
+  #bt {
+    background-color: red;
+  }
+
+  /* Submenu styling (desktop) */
+  .news-dropdown {
+    position: relative;
+  }
+
+  .news-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 6px;
+  }
+
+  .news-dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* add chevron */
+  .news-dropdown summary::after {
+    content: "▾";
+    margin-left: 0.35rem;
+    font-size: 0.85em;
+    transition: transform 150ms ease;
+  }
+
+  .news-dropdown[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .news-submenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    padding: 0.5rem;
+    min-width: 160px;
+    display: none;
+    z-index: 20;
+  }
+
+  .news-dropdown[open] .news-submenu {
+    display: block;
+  }
+
+  .news-submenu a {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    color: var(--text);
+  }
+
+  .news-submenu a:hover {
+    background: rgba(0,0,0,0.04);
+  }
+
+  /* Mobile specific styles */
+  .menu-toggle {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.5rem;
+    }
+
+    /* Hide desktop links */
+    .right {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      background: var(--bg);
+      flex-direction: column;
+      gap: 0;
+      padding: 0.75rem 1rem;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      z-index: 9;
+      transform-origin: top;
+      transition: transform 180ms ease, opacity 180ms ease;
+      opacity: 0;
+      transform: scaleY(0);
+    }
+
+    .right.open {
+      display: flex;
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .right a,
+    .right button {
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem 0.5rem;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+    }
+
+    .right a:hover,
+    .right button:hover {
+      background: rgba(0,0,0,0.04);
+    }
+
+    /* Make submenu inline inside mobile menu */
+    .news-dropdown {
+      width: 100%;
+    }
+
+    .news-dropdown summary {
+      width: 100%;
+      padding: 0.6rem 0.5rem;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+    }
+
+    /* Make the submenu static / inline */
+    .news-submenu {
+      position: static;
+      display: none;
+      box-shadow: none;
+      border: none;
+      padding: 0.25rem 0.5rem 0.5rem 0.5rem;
+      background: transparent;
+      min-width: auto;
+    }
+
+    .news-dropdown[open] .news-submenu {
+      display: block;
+    }
+
+    .news-submenu a {
+      padding-left: 0.5rem;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      border-radius: 6px;
+    }
+
+    .nav {
+      align-items: center;
+    }
+  }
+
+  /* Scroll progress bar styles (minimalista, azul) */
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px; /* muy fina */
+    background: transparent;
+    z-index: 20;
+    pointer-events: none;
+    display: block;
+    padding: 0 2rem; /* opcional: alinear con padding del nav */
+    box-sizing: border-box;
+  }
+
+  /* La barra visible que se rellena */
+  .scroll-progress__bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0ea5e9, #0369a1); /* tonos de azul */
+    border-radius: 999px;
+    transition: width 100ms linear;
+  }
+
+  /* En pantallas pequeñas se ajusta el padding para que ocupe todo el ancho si se desea */
+  @media (max-width: 768px) {
+    .scroll-progress {
+      padding: 0 1rem;
+    }
+  }
+</style>

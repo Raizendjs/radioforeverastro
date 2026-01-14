@@ -1,0 +1,88 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+}
+const { title } = Astro.props;
+import "../styles/global.css";
+import { ViewTransitions } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="https://www.radioforever925.com/wp-content/uploads/2025/12/FOREVITO-3.webp" type="image/svg+xml">
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {Astro.props.description && (
+      <meta name="description" content={Astro.props.description} />
+    )}
+    {Astro.props.canonical && (
+      <link rel="canonical" href={Astro.props.canonical} />
+    )}
+
+    
+
+    <!-- TEMA ANTES DEL RENDER -->
+    <script is:inline>
+      (function () {
+        const theme = localStorage.getItem("theme");
+        if (theme) {
+          document.documentElement.dataset.theme = theme;
+        }
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #111111;
+        --card: #f2f2f2;
+        --border: #e5e5e5;
+      }
+
+      html[data-theme="dark"] {
+        --bg: rgb(5, 1, 22);
+        --text: #f5f5f5;
+        --card: #1a1d23;
+        --border: #2a2e36;
+      }
+
+      html,
+      body {
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        font-family: system-ui, sans-serif;
+      }
+
+      /* 🔥 FIX DEL FLASH BLANCO */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        background: var(--bg);
+      }
+
+      main {
+       
+        
+      }
+
+      h1 {
+        view-transition-name: title;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    
+  </body>
+</html>

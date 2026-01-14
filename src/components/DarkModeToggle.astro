@@ -1,0 +1,18 @@
+
+
+<button id="darkModeButton" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors duration-300">
+    Cambiar modo
+  </button>
+  
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const button = document.getElementById("darkModeButton");
+      let darkMode = false;
+  
+      button.addEventListener("click", () => {
+        darkMode = !darkMode;
+        document.documentElement.classList.toggle("dark", darkMode);
+      });
+    });
+  </script>
+  

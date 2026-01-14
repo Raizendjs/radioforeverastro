@@ -1,0 +1,96 @@
+---
+import Videostream from "./Videostream.astro"
+
+import Newslist from '../components/Newslist.astro';
+import HorizontalNewsList1 from "./HorizontalNewsList1.astro";
+import HorizontalNewsList2 from "./HorizontalNewsList2.astro";
+import Titulos from "./Titulos.astro";
+import Banner1 from "../components/Banner1.astro";
+import Banner2 from "../components/Banner2.astro";
+import Rfnoticiasenvivo from "./Rfnoticiasenvivo.astro";
+import FeaturedBanner from '../components/FeaturedBanner.astro';
+import FeaturedBanner2 from '../components/FeaturedBanner2.astro';
+import Noticiaspormail from "./Noticiaspormail.astro";
+
+---
+
+<!-- CONTENEDOR FULL ANCHO -->
+<div class="w-full h-auto max-w-10/12 mx-auto  mt-6 gap-6 flex flex-col md:flex-row">
+    <!-- RECTÁNGULO GRANDE (70%) -->
+    <div class="w-full md:flex-3 h-auto p-0.5 ">
+      <Banner1 />
+        
+     <!-- Banner 1: Primer artículo de Política -->
+     <Titulos  titulo="Política" />
+    <FeaturedBanner category="Política" offset={0} />
+      <br/>
+
+      <HorizontalNewsList1 category="Política" postCount={4} offset={1}  />
+      
+      
+      <Titulos  titulo="Seguridad" />
+    
+      <div class="flex flex-col lg:flex-row w-full mt-6 gap-4">
+         
+        
+        
+        <div class="w-full lg:w-3/5">
+        <!-- Contenido del div de 60% -->
+        
+        <FeaturedBanner2 category="seguridad" offset={0} />
+        </div>
+        <div class="w-full lg:w-2/5">
+        <Newslist category="seguridad" postCount={4} offset={1} />
+        </div>
+        
+        
+    </div>
+<br>
+
+    <HorizontalNewsList1 category="seguridad" postCount={4} offset={5}  />
+
+    <Titulos  titulo="Sucesos" />
+    <div class="flex flex-col lg:flex-row w-full mt-6 gap-4">
+      
+      <div class="w-full lg:w-2/5">
+        
+        <Newslist category="sucesos" postCount={4} offset={1} />
+        </div>
+
+
+      <div class="w-full lg:w-3/5">
+      <!-- Contenido del div de 60% -->
+      <FeaturedBanner2 category="sucesos" offset={0} />
+      </div>
+      
+      
+      
+  </div>
+
+<br>
+  <HorizontalNewsList1 category="sucesos" postCount={4} offset={5}  />
+      
+    </div>
+  
+    <!-- RECTÁNGULO ALTO DERECHO (30%) -->
+    <div class="w-auto h-auto md:flex-1 -mt-6 p-3.5">
+      <div id="f" class="w-auto h-auto">
+      <div class="w-full h-52 -mt-2.5">      <Videostream /></div>
+
+
+      <Rfnoticiasenvivo />
+
+      <Titulos  titulo="Lo más popular" />
+      
+      <Newslist category="destacadas" postCount={12} />
+
+
+      <Banner2 />
+      
+      <Titulos  titulo="Noticias por e-mail" /></div>
+      <Noticiaspormail />
+    </div>
+  </div>
+      
+
+  

@@ -1,0 +1,162 @@
+---
+// src/components/WordPressPosts.astro
+const props = Astro.props;
+
+const categoryParam = props.category || '';
+const initialCount = props.initialCount || 20;
+const offset = props.offset || 0;
+const postsPerLoad = props.postsPerLoad || 10;
+
+const API_BASE = 'https://www.radioforever925.com/wp-json/wp/v2';
+
+let categoryId = '';
+let categoryName = '';
+let initialPosts = [];
+
+// Función para obtener ID de categoría
+async function getCategoryIdFromName(name) {
+  try {
+    const response = await fetch(`${API_BASE}/categories?slug=${name}`);
+    if (response.ok) {
+      const categories = await response.json();
+      if (categories.length > 0) {
+        return {
+          id: categories[0].id,
+          name: categories[0].name
+        };
+      }
+    }
+  } catch (error) {
+    console.log('Error obteniendo categoría:', error);
+  }
+  return null;
+}
+
+// Determinar si el parámetro es ID o nombre
+if (categoryParam) {
+  if (!isNaN(Number(categoryParam))) {
+    // Es un ID numérico
+    categoryId = categoryParam;
+    categoryName = `Categoría ${categoryParam}`;
+  } else {
+    // Es un nombre de categoría (slug)
+    const categoryData = await getCategoryIdFromName(categoryParam);
+    if (categoryData) {
+      categoryId = categoryData.id;
+      categoryName = categoryData.name;
+    } else {
+      console.log(`Categoría "${categoryParam}" no encontrada. Mostrando todos los posts.`);
+    }
+  }
+}
+
+// Obtener posts iniciales
+try {
+  let apiUrl = `${API_BASE}/posts?per_page=${initialCount}&_embed`;
+  
+  if (categoryId) {
+    apiUrl += `&categories=${categoryId}`;
+  }
+  
+  if (offset > 0) {
+    apiUrl += `&offset=${offset}`;
+  }
+  
+  const response = await fetch(apiUrl);
+  if (response.ok) {
+    initialPosts = await response.json();
+  }
+} catch (error) {
+  console.log('Error obteniendo posts:', error);
+}
+
+// Procesar posts para evitar errores
+const postItems = [];
+if (initialPosts.length > 0) {
+  for (const post of initialPosts) {
+    const imageUrl = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
+    const excerpt = post.excerpt?.rendered ? 
+      post.excerpt.rendered.replace(/<[^>]*>/g, ' ').substring(0, 100) + '...' : '';
+    
+    let formattedDate = '';
+    if (post.date) {
+      const d = new Date(post.date);
+      formattedDate = `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getFullYear()}`;
+    }
+    
+    const postSlug = post.slug || '';
+    
+    postItems.push({
+      title: post.title.rendered || '',
+      excerpt: excerpt,
+      imageUrl: imageUrl,
+      date: formattedDate,
+      slug: postSlug
+    });
+  }
+}
+---
+
+<!-- Componente HTML con Tailwind -->
+
+<script src="../components/wordpressclient.js"></script>
+<div 
+  class="wp-posts-container lg:-mt-6 mx-auto px-4 sm:px-6 lg:px-3"
+  data-category={categoryId}
+  data-offset={offset}
+  data-posts-per-load={postsPerLoad}
+  data-loaded-count={initialPosts.length}
+>
+ 
+  
+  <div class="wp-posts-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 mb-8" id="wp-posts-grid">
+    {postItems.length > 0 ? (
+      postItems.map((item) => (
+        <article class="wp-post-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+          <div 
+            class="wp-post-image h-40 bg-gray-100 bg-cover bg-center relative"
+            style={item.imageUrl ? `background-image: url(${item.imageUrl})` : ''}
+          >
+            {item.date && (
+              <div class="wp-post-date absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs font-medium px-2 py-1 rounded">
+                {item.date}
+              </div>
+            )}
+          </div>
+          <div class="wp-post-content p-4 flex flex-col flex-grow">
+            <h3 class="wp-post-title text-lg font-semibold text-gray-800 mb-2 line-clamp-2">
+              {item.title}
+            </h3>
+            <p class="wp-post-excerpt text-gray-600 text-sm mb-4 flex-grow line-clamp-3">
+              {item.excerpt}
+            </p>
+            <a 
+              href={`/news/${item.slug}`} 
+              class="wp-post-link text-blue-600 hover:text-blue-800 font-medium text-sm hover:underline mt-auto"
+            >
+              Leer más →
+            </a>
+          </div>
+        </article>
+      ))
+    ) : (
+      <div class="col-span-full text-center py-12">
+        <p class="text-gray-500 text-lg">
+          {categoryName ? `No hay posts en la categoría "${categoryName}"` : 'No hay posts disponibles'}
+        </p>
+      </div>
+    )}
+  </div>
+  
+  {postItems.length > 0 && (
+    <div class="wp-load-more text-center py-6 border-t border-gray-200">
+      <button 
+        id="wp-load-more-btn"
+        class="wp-load-btn inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium px-6 py-3 rounded-lg hover:bg-blue-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+      >
+        <span class="wp-load-icon text-xl">↓</span>
+        <span class="wp-load-text">Cargar más posts</span>
+      </button>
+    </div>
+  )}
+</div>

@@ -1,0 +1,66 @@
+--- 
+import Layout from '../layouts/Layout.astro';
+import Titulos from "../components/Titulos.astro";
+import FeaturedBanner2 from "../components/FeaturedBanner2.astro";
+import Newslist from "../components/Newslist.astro";
+import Btmvermas from "../components/Btmvermas.astro";
+import Videostream from '../components/Videostream.astro';
+import Rfnoticiasenvivo from '../components/Rfnoticiasenvivo.astro';
+import WordPressPosts from '../components/WordPressPosts.astro';
+
+---
+
+<Layout title="Política Radio Forever 92.5 FM ">
+<!-- sección Politica  -->
+
+<div class=" w-full md:max-w-10/12 h-full m-auto py-2 sm:py-8 lg:py-12">
+
+<Titulos  titulo="Política"/>
+
+
+<div class="flex flex-col lg:flex-row w-full gap-4">
+    
+    <div class="w-full lg:w-3/6">
+    <!-- Contenido del div de 60% -->
+    <FeaturedBanner2 category="internacional" offset={0} />
+    </div>
+    <div class="w-full lg:w-2/6">
+    <Newslist category="internacional" postCount={4} offset={1} />
+    </div>
+    
+    <div class="w-full lg:w-2/6 -mt-7 ">
+        <div class="w-auto " style="height:191px;"> <!-- Contenedor para el video -->
+        <Videostream /></div>
+        <Rfnoticiasenvivo />
+        <Newslist category="internacional" postCount={2} offset={5} />
+        </div>
+
+        
+  
+        
+</div>
+
+
+
+</div>
+
+<!-- <WordPressPosts 
+  category={"deportes"} 
+  initialCount={15}
+  offset={0}
+  postsPerLoad={10}
+/>-->
+<div class=" w-full md:max-w-10/12 h-full m-auto py-2 sm:py-8 lg:py-12">
+
+ <WordPressPosts 
+  category={"internacional"} 
+  initialCount={15}
+  offset={8}
+  postsPerLoad={10}
+/>
+
+</div>
+
+
+
+</Layout>

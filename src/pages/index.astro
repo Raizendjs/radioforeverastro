@@ -1,0 +1,42 @@
+---
+
+import Layout from '../layouts/Layout.astro';
+import Grid1 from '../components/Grid1.astro';
+import Grid2 from '../components/Grid2.astro';
+import Grid3 from '../components/Grid3.astro';
+import DarkModeToggle from "../components/DarkModeToggle.astro";
+import Alert from '../components/Alert.astro';
+import Playlist from '../components/Playlist.astro';
+
+
+
+import { getPosts } from '../../src/lib/wordpress.js';
+import Grid4 from '../components/Grid4.astro';
+import Grid5 from '../components/Grid5.astro';
+
+const posts = await getPosts();
+
+
+
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout title="Radio Forever 92.5 FM - Inicio"> 
+    <Alert />
+    
+<Grid1 />
+
+<Playlist />
+
+
+<Grid5 />
+
+<Grid2 />
+<Grid3 />
+<Grid4 />
+
+
+
+</Layout>

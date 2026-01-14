@@ -1,0 +1,166 @@
+
+
+
+---
+// Props del componente
+const { 
+  category = "", 
+  offset = 0 
+} = Astro.props;
+
+// Importar funciones
+const { getArticlesWithOffset, formatDate } = await import('../utils/wordpressHelpers.js');
+
+// Obtener un solo artículo
+const articles = await getArticlesWithOffset(category, offset, 1);
+const article = articles[0];
+---
+
+<div class="featured-banner-minimal w-full relative overflow-hidden">
+  {article ? (
+    <div class="banner-container">
+      <!-- Imagen de fondo -->
+      {article._embedded?.['wp:featuredmedia']?.[0]?.source_url && (
+        <div class="absolute inset-0 z-0">
+          <img
+            src={article._embedded['wp:featuredmedia'][0].source_url}
+            alt={article.title?.rendered}
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+          <div class="banner-overlay"></div>
+        </div>
+      )}
+      
+      <!-- Contenido del banner -->
+      <div class="banner-content">
+        <div class="max-w-5xl mx-auto px-7 w-full">
+          <div class="max-w-4xl">
+            <!-- Categoría y fecha en línea -->
+            <div class="flex items-center gap-3 mb-2">
+              <span class="inline-block bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
+                {article._embedded?.['wp:term']?.[0]?.[0]?.name || category || 'Destacado'}
+              </span>
+              <span class="text-sm text-gray-200 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                </svg>
+                {formatDate(article.date)}
+              </span>
+            </div>
+            
+            <!-- Título -->
+            <h1 class="text-xl md:text-3xl font-bold mb-3 leading-tight" set:html={article.title.rendered}></h1>
+            
+            <!-- Extracto corto -->
+            {article.excerpt?.rendered && (
+              <div class="text-sm text-gray-100 mb-4 line-clamp-2" set:html={article.excerpt.rendered}></div>
+            )}
+            
+            <!-- Botón minimalista -->
+            {article.slug && (
+              <a 
+                href={`/news/${article.slug}`} 
+                class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-blue-200 transition-colors"
+              >
+                Leer artículo completo
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <!-- Estado vacío minimalista -->
+    <div class="banner-empty">
+      <div class="text-center">
+        <p class="text-gray-300 text-sm">
+          {category ? `No hay artículos en "${category}"` : 'No hay artículos disponibles'}
+        </p>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  /* CAMBIAR LA ALTURA AQUÍ */
+  /* Actualmente: 400px (móvil) y 500px (desktop) */
+  /* Modifica estos valores según necesites */
+  .featured-banner-minimal .banner-container {
+    position: relative;
+    min-height: 400px; /* ALTURA PARA MÓVIL - CAMBIA ESTE VALOR */
+    display: flex;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .featured-banner-minimal .banner-container {
+      min-height: 500px; /* ALTURA PARA DESKTOP - CAMBIA ESTE VALOR */
+    }
+  }
+
+  /* Degradado overlay con CSS */
+  .banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      transparent 100%
+    );
+    z-index: 1;
+  }
+
+  /* Contenido del banner */
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    width: 100%;
+  }
+
+  /* Estado vacío */
+  .banner-empty {
+    min-height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Efecto de brillo en la imagen */
+  .banner-container img {
+    filter: brightness(0.75);
+  }
+
+  /* Line clamp para extracto */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Responsive adicional */
+  @media (max-width: 640px) {
+    .featured-banner-minimal .banner-container {
+      min-height: 350px; /* ALTURA PARA MÓVILES PEQUEÑOS - CAMBIA ESTE VALOR */
+    }
+    
+    .banner-overlay {
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.5) 60%,
+        transparent 100%
+      );
+    }
+  }
+</style>

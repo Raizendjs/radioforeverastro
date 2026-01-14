@@ -1,0 +1,779 @@
+
+
+<head>
+</head>
+    <style>
+       
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            
+        }
+
+        .slider-container {
+            width: 100%;
+            
+            height: 90vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+           
+            background: #000;
+        }
+
+        .now-showing {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            color: #9fff6b;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .now-showing::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #9fff6b;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .accordion-slider {
+            display: flex;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            flex: 1;
+            position: relative;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            filter: grayscale(0.7) brightness(0.7);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .slide:hover {
+            filter: grayscale(0.5) brightness(0.8);
+        }
+
+        .slide.active {
+            flex: 3;
+            filter: grayscale(0) brightness(1);
+            border-right: none;
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                180deg, 
+                transparent 0%, 
+                rgba(0, 0, 0, 0.1) 20%,
+                rgba(0, 0, 0, 0.7) 80%
+            );
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            color: white;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .slide.active .slide-content {
+            bottom: 80px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        }
+
+        .slide-number {
+            font-size: 64px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1;
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            font-family: monospace;
+        }
+
+        .slide.active .slide-number {
+            bottom: auto;
+            top: -60px;
+            font-size: 48px;
+            left: 0;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .car-brand {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 5px;
+            transform: rotate(-90deg);
+            transform-origin: left bottom;
+            position: absolute;
+            bottom: 100px;
+            left: 30px;
+            white-space: nowrap;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slide.active .car-brand {
+            transform: rotate(0deg);
+            position: static;
+            transform-origin: unset;
+        }
+
+        .car-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-delay: 0s;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide.active .car-name {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        .car-subtitle {
+            font-size: 18px;
+            color: #9fff6b;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-delay: 0s;
+            font-weight: 500;
+        }
+
+        .slide.active .car-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+
+        .car-specs {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-delay: 0s;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+        }
+
+        .slide.active .car-specs {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active .spec-row {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.active .spec-row:nth-child(1) { transition-delay: 0.6s; }
+        .slide.active .spec-row:nth-child(2) { transition-delay: 0.65s; }
+        .slide.active .spec-row:nth-child(3) { transition-delay: 0.7s; }
+        .slide.active .spec-row:nth-child(4) { transition-delay: 0.75s; }
+
+        .spec-label {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .spec-value {
+            color: white;
+            font-weight: 600;
+        }
+
+        .performance-badges {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-delay: 0s;
+            flex-wrap: wrap;
+        }
+
+        .slide.active .performance-badges {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.8s;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(159, 255, 107, 0.1);
+            border: 1px solid rgba(159, 255, 107, 0.3);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active .badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide.active .badge:nth-child(1) { transition-delay: 0.85s; }
+        .slide.active .badge:nth-child(2) { transition-delay: 0.9s; }
+        .slide.active .badge:nth-child(3) { transition-delay: 0.95s; }
+
+        .badge-icon {
+            width: 8px;
+            height: 8px;
+            background: #9fff6b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #9fff6b;
+        }
+
+        .add-button {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: rgba(159, 255, 107, 0.1);
+            border: 2px solid #9fff6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 3;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .slide.active .add-button {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .add-button::before,
+        .add-button::after {
+            content: "";
+            position: absolute;
+            background: #9fff6b;
+            transition: all 0.4s ease;
+        }
+
+        .add-button::before {
+            width: 16px;
+            height: 2px;
+        }
+
+        .add-button::after {
+            width: 2px;
+            height: 16px;
+        }
+
+        .add-button:hover {
+            background: #9fff6b;
+            transform: scale(1.1);
+        }
+
+        .add-button:hover::before,
+        .add-button:hover::after {
+            background: #000;
+        }
+
+        .navigation-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 4;
+            backdrop-filter: blur(10px);
+            opacity: 0.7;
+        }
+
+        .nav-prev {
+            left: 20px;
+        }
+
+        .nav-next {
+            right: 20px;
+        }
+
+        .navigation-arrows:hover {
+            background: rgba(159, 255, 107, 0.2);
+            border-color: #9fff6b;
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            z-index: 10;
+            font-family: monospace;
+        }
+
+        @media (max-width: 1200px) {
+            .slider-container {
+                height: 80vh;
+            }
+            
+            .slide.active {
+                flex: 4;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slider-container {
+                height: auto;
+                min-height: 500px;
+            }
+            
+            .accordion-slider {
+                flex-direction: column;
+            }
+            
+            .slide {
+                flex: 1;
+                min-height: 80px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            
+            .slide.active {
+                flex: 2;
+                min-height: 300px;
+            }
+            
+            .slide-number {
+                font-size: 32px;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .car-brand {
+                transform: none;
+                position: static;
+                margin-bottom: 10px;
+            }
+            
+            .navigation-arrows {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+
+    <div class="slider-container">
+        <div class="now-showing">Programas al Aire</div>
+
+        <div class="accordion-slider">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('https://www.radioforever925.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-02-20-at-11.18.37-1-scaled.webp')">
+                <div class="slide-content">
+                    <div class="slide-number">01</div>
+                    <div class="car-brand">Informativo Forever</div>
+                    <div class="car-name">Washintong Delgado</div>
+                    <div class="car-subtitle">Twin-Turbo Inline-6 Performance</div>
+                    
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 3.9s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 290 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $73,400</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('https://www.radioforever925.com/wp-content/uploads/2025/12/IMG_0083-1-scaled.webp')">
+                <div class="slide-content">
+                    <div class="slide-number">02</div>
+                    <div class="car-brand">Lamborghini Huracán</div>
+                    <div class="car-name">Lamborghini Huracán</div>
+                    <div class="car-subtitle">Naturally Aspirated V10 Excellence</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">5.2L V10 Naturally Aspirated</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">610 HP @ 8,250 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">560 Nm @ 6,500 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">7-Speed Dual-Clutch</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 3.2s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 325 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $248,295</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" style="background-image: url('https://www.radioforever925.com/wp-content/uploads/2025/12/IMG_0614-1-1-scaled.webp')">
+                <div class="slide-content">
+                    <div class="slide-number">03</div>
+                    <div class="car-brand">Ferrari SF90</div>
+                    <div class="car-name">Ferrari SF90 Stradale</div>
+                    <div class="car-subtitle">Plug-in Hybrid Revolution</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">4.0L V8 Twin-Turbo + Electric</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">1000 HP Combined</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">800 Nm @ 6,000 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">8-Speed F1 DCT</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 2.5s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 340 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $625,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide" style="background-image: url('https://www.radioforever925.com/wp-content/uploads/2025/12/IMG_1609-1-scaled.webp')">
+                <div class="slide-content">
+                    <div class="slide-number">04</div>
+                    <div class="car-brand">Porsche 911</div>
+                    <div class="car-name">Porsche 911 Turbo S</div>
+                    <div class="car-subtitle">Twin-Turbo Flat-Six Perfection</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">3.8L Twin-Turbo Flat-6</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">640 HP @ 6,750 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">800 Nm @ 2,500 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">8-Speed PDK</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 2.7s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 330 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $207,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide" style="background-image: url('https://www.radioforever925.com/wp-content/uploads/2025/12/IMG_0489-1-scaled.webp')">
+                <div class="slide-content">
+                    <div class="slide-number">05</div>
+                    <div class="car-brand">Mercedes-AMG</div>
+                    <div class="car-name">Mercedes-AMG GT</div>
+                    <div class="car-subtitle">V8 Power & Luxury</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">4.0L Biturbo V8</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">523 HP @ 6,250 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">670 Nm @ 2,100 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">7-Speed DCT</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 3.9s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 304 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $115,900</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1593941707882-a5bba5338fe2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="slide-content">
+                    <div class="slide-number">06</div>
+                    <div class="car-brand">Audi R8</div>
+                    <div class="car-name">Audi R8 V10 Plus</div>
+                    <div class="car-subtitle">Quattro All-Wheel Drive</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">5.2L V10 Naturally Aspirated</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">602 HP @ 8,100 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">565 Nm @ 6,500 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">7-Speed S tronic</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 3.2s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 330 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $169,900</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2083&q=80')">
+                <div class="slide-content">
+                    <div class="slide-number">07</div>
+                    <div class="car-brand">Chevrolet</div>
+                    <div class="car-name">Chevrolet Corvette C8</div>
+                    <div class="car-subtitle">Mid-Engine American Icon</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">6.2L LT2 V8</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">495 HP @ 6,450 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">637 Nm @ 5,150 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">8-Speed DCT</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 2.9s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 312 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $62,195</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="slide-content">
+                    <div class="slide-number">08</div>
+                    <div class="car-brand">Nissan</div>
+                    <div class="car-name">Nissan GT-R Nismo</div>
+                    <div class="car-subtitle">Japanese Supercar Legend</div>
+                    <div class="car-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Engine:</span>
+                            <span class="spec-value">3.8L Twin-Turbo V6</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Power:</span>
+                            <span class="spec-value">600 HP @ 6,800 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Torque:</span>
+                            <span class="spec-value">652 Nm @ 3,600 RPM</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Transmission:</span>
+                            <span class="spec-value">6-Speed Dual-Clutch</span>
+                        </div>
+                    </div>
+                    <div class="performance-badges">
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>0-100: 2.5s</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Top Speed: 315 km/h</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon"></div>
+                            <span>Price: $210,740</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-button"></div>
+            </div>
+        </div>
+
+        <button class="navigation-arrows nav-prev">‹</button>
+        <button class="navigation-arrows nav-next">›</button>
+        <div class="slide-counter">1/8</div>
+    </div>
+
+    <script src="../utils/slid.js">
+       
+    </script>
+
+</html>

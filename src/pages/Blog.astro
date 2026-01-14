@@ -1,0 +1,42 @@
+---
+import { getPosts } from '../../src/lib/wordpress.js';
+
+const posts = await getPosts();
+---
+
+
+
+<h1>Últimas Noticias</h1>
+    
+
+
+  {posts.length > 0 ? (
+    posts.map(post => (
+      <article style="margin-bottom: 2rem; padding: 1rem; border: 1px solid #ddd;">
+        <h2>{post.title.rendered}</h2>
+        
+        {/* Imagen destacada */}
+        {post._embedded?.['wp:featuredmedia']?.[0]?.source_url && (
+          <img 
+            src={post._embedded['wp:featuredmedia'][0].source_url} 
+            alt={post.title.rendered}
+            width="400"
+            style="max-width: 100%; height: auto;"
+          />
+        )}
+        
+        {/* Extracto */}
+        <div set:html={post.excerpt.rendered}></div>
+        
+        {/* Fecha */}
+        <p><small>Publicado: {new Date(post.date).toLocaleDateString('es-ES')}</small></p>
+        
+        {/* Enlace */}
+        <a href={`/blog/${post.slug}/`} style="display: inline-block; padding: 0.5rem 1rem; background: #007acc; color: white; text-decoration: none;">
+          Leer más
+        </a>
+      </article>
+    ))
+  ) : (
+    <p>No hay noticias disponibles en este momento.</p>
+  )}

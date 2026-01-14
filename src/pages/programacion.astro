@@ -1,0 +1,236 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Videostream from "../components/Videostream.astro";
+import Rfnoticiasenvivo from "../components/Rfnoticiasenvivo.astro";
+import Titulos from "../components/Titulos.astro";
+---
+<Layout title="programacion" >
+
+
+ 
+    <div class=" w-full md:max-w-10/12 h-full m-auto py-2 sm:py-8 lg:py-12">
+
+        
+        
+        <div class="flex flex-col lg:flex-row w-full gap-4">
+            
+            <div class="w-full lg:w-4/6">
+                <Hero />    
+            <!-- Contenido del div de 60% -->
+            
+            </div>
+            <div class="w-full lg:w-2/6 -mt-3 m-3.5 p-4">
+                <div class="w-full h-60 " > <!-- Contenedor para el video -->
+                    <Videostream /></div>
+                    <Rfnoticiasenvivo />
+            </div>
+            
+        
+                
+          
+                
+        </div>
+        
+        
+        
+        </div>
+
+        <div class=" w-full md:max-w-10/12 h-full m-auto py-2 ">
+        <Titulos titulo="Programación de Radioforever"  />
+   
+        
+
+
+            <!-- inspired by tailwindcss.com -->
+<ul class="grid grid-cols-1 xl:grid-cols-3 gap-y-10 gap-x-6 items-start p-8">
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-blue-600">Noticias</span>
+                Informativo Forever
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p>
+                    
+Forever es tu espacio informativo confiable, donde la verdad y la actualidad se encuentran.
+Cubrimos las noticias más relevantes con objetividad y compromiso.
+Mantente siempre informado con nosotros, estés donde estés
+                </p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/Informativoforever">más información<span class="sr-only">, Completely unstyled, fully accessible UI components</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2025/03/image-3.webp" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+
+
+    <!--segundo programa -->
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-blue-600">Entrevistas</span>La verdad
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p>La verdad sólo la verdad y nada más que la verdad. Con rigor Profesional, tres horas de NOTICIAS, y contexto para empezar bien el día. En un estilo diferente nos hemos comprometido con la verdad, y en pleno ejercicio de la libertad de expresión. Investigamos, analizamos e informamos la noticia desde todos sus ángulos, para que usted se forme su propia opinión.
+                </p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/LaVerdad">más información<span class="sr-only">, Beautiful hand-crafted SVG icons, by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2026/01/image-30-10.webp" alt="" class="mb-6 shadow-md rounded-lg h-auto bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="620">
+    </li>
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-blue-600">Entreteniemineto</span>Lo que usted quiere oir
+
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p>Un programa con estilo diferente, donde podrán informarse de temas actuales: familia, nutrición, salud, deportes, estudios y más. Entrevistas diarias con expertos, artistas de actualidad y entretenimiento Segmentos: Especialistas, famosos, moda decoración, emprededores, turismo.</p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/Lo que usted quiere oir">más información<span class="sr-only">, Seamless SVG background patterns by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2026/01/SILVIO-CLAQUETAS-YOUTUBE-12.webp" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+
+
+
+
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-cyan-500">Deporte</span>Fútbol Show
+
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p>Espacio de 60 minutos con toda la actualidad del fútbol nacional e internacional, análisis, debates e invitados especiales.
+                    Esto es Fútbol Show Forever, el deporte rey hecho radio.</p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/FutbolShow">más información<span class="sr-only">, Seamless SVG background patterns by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2025/04/Plantillas-de-youtube-10.png" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+
+
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-blue-600">Noticias</span>Al borde de la noche
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p>Espacio de 120 minutos de información, con las noticias que se geenran durante el día a nivel país y el mundo, con invitados para tratar los temas de coyuntura.
+                    Esto es AL BORDE DE LA NOCHE, es El Ecuador y el mundo hecho RADIO.</p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/Al borde de la noche">más información<span class="sr-only">, Seamless SVG background patterns by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2025/05/portada-yt-y-tv-alborde.png" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+
+
+
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-cyan-500">Entreteniemineto</span>Estado de Gracia
+
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p>
+                    Es un podcast radial con un concepto juvenil de empoderamiento, salud mental, liderazgo e innovación. El género es Infotainment (informativo y entretenido) con un tinte de emotividad que dejarán como resultado una conversación amena que busca cautivar a su audiencia desde un punto de vista humano realzando su carácter.
+                </p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/Estado de Gracia">más información<span class="sr-only">, Seamless SVG background patterns by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2026/01/image-31-13.webp" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+
+
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-cyan-500">Variedad</span>Kapital inicial
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Commodi aliquid dolore placeat beatae provident itaque voluptas distinctio doloribus ipsa? Quia recusandae officia a est fugiat voluptatibus impedit iure tenetur odit.
+                </p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/Kapital inicial">más información<span class="sr-only">, Seamless SVG background patterns by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2026/01/SILVIO-CLAQUETAS-YOUTUBE-13.webp" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+
+
+
+
+
+    <li class="relative flex flex-col sm:flex-row xl:flex-col items-start">
+        <div class="order-1 sm:ml-6 xl:ml-0">
+            <h3 class="mb-1 text-slate-900 font-semibold">
+                <span class="mb-1 block text-sm leading-6 text-cyan-500">Economia</span>Money Coach
+            </h3>
+            <div class="prose prose-slate prose-sm text-slate-600">
+                <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga minima dicta natus rerum veritatis voluptatem porro deserunt repellendus velit nesciunt alias, voluptate recusandae doloribus? Nobis corporis reiciendis veritatis aliquid maxime? </p>
+            </div><a
+                class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                href="/programas/MoneyCoach">más información<span class="sr-only">, Seamless SVG background patterns by the makers of Tailwind CSS.</span>
+                <svg class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                    width="3" height="6" viewBox="0 0 3 6" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 0L3 3L0 6"></path>
+                </svg></a>
+        </div>
+        <img src="https://www.radioforever925.com/wp-content/uploads/2026/01/SILVIO-CLAQUETAS-YOUTUBE-14-1.webp" alt="" class="mb-6 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-full" width="1216" height="640">
+    </li>
+
+</ul>
+        </div>
+
+
+</Layout>

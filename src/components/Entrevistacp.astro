@@ -1,0 +1,47 @@
+---
+const { titulo, descripcion,href,img} = Astro.props;
+
+---
+
+
+<div class="w-full  h-auto m-auto flex flex-col lg:flex-row  border-gray-50 border p-5  gap-4">
+
+ 
+
+   
+    <div class="w-full  lg:w-3/6 ">
+      <img class="w-full h-auto" src={img} alt="">
+      
+      <!--<div class="relative z-50 w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <svg
+          width="41"
+          height="52"
+          viewBox="0 0 41 52"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2 35.6127V2.72344C2 1.98157 2.82266 1.53526 3.44458 1.93973L38.5359 24.7614C39.1059 25.1321 39.1021 25.9679 38.5288 26.3334L2 49.6225"
+            stroke="white"
+            stroke-width="2.80465"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>-->
+      
+      
+      
+      <img/>
+      
+      </div>
+
+<div class="w-full lg:w-4/6 h-auto justify-center items-center ">
+    <!-- Contenido del div de 60% -->
+    <h3 class="text-1xl font-light mt-1.5" >{titulo}
+    </h3>
+   
+    <p class="mt-2 text-xs " >{descripcion} <p>
+      <br>
+      <a class=" text-xs  font-semibold  " href={href}><button> Ver Entrevista </button></a>
+    
+    </div>

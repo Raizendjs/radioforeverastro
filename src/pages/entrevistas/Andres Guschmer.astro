@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+
+import Videostream from "../../components/Videostream.astro";
+import Rfnoticiasenvivo from "../../components/Rfnoticiasenvivo.astro";
+import EntrevistaList from "../../components/EntrevistaList.astro";
+import Banner1 from '../../components/Banner1.astro';
+import Titulos from '../../components/Titulos.astro';
+---
+
+
+<Layout title="Caso Triple A: Aquiles Alvarez no debería esconderse - Entrevista con Andrés Guschmer " >
+
+
+
+
+    <div class="w-full max-w-10/12 h-auto m-auto flex flex-col lg:flex-row  mt-3 gap-2">
+
+ 
+
+        <div class="w-full lg:w-4/6 h-auto p-4 border-gray-50 border rounded-lg ">
+        <!-- Contenido del div de 60% -->
+        <h3 class="text-3xl mb-5 font-bold" >Caso Triple A: "Aquiles Alvarez no debería esconderse" - Entrevista con Andrés Guschmer </h3>
+
+        <Banner1 />
+        <br>
+        <iframe width="100%" height="455" src="https://www.youtube.com/embed/hWS_-bCQ-uo?si=Oc1MMAte22KQFu-z" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+       <br><br>
+        <p class="font-stretch-normal" > El asambleísta de ADN, <strong >Andrés Guschmer,</strong> habló sobre el caso <strong>Triple A</strong> durante su intervención en el Informativo Forever, dejando en claro que no se trata de una persecución política, sino de una investigación fundamental para esclarecer un grave perjuicio económico al país. Según Guschmer, las empresas vinculadas a Aquiles Álvarez están involucradas en la compra, venta y distribución de combustible no autorizado, lo que ha generado un perjuicio al Estado superior a los <strong> millones de dólares. </strong>
+          <br><br>
+          La Unidad de Análisis Financiero y Económico (UAFE) ha identificado irregularidades en las transacciones de combustible, particularmente en la estación Espíndola en El Oro, donde se reportó una venta de diésel premium por USD 1.2 millones sin respaldo bancario. Este esquema de "ventas fantasma" se habría replicado en otras estaciones ubicadas en zonas fronterizas, lo que ha generado preocupación.
+          <br><br>
+          Guschmer enfatizó que Aquiles Álvarez no debe esconderse tras su cargo como alcalde, sino que debe dar explicaciones sobre cómo ha incrementado su riqueza en los últimos años. Recalcó que este caso no solo afecta al Estado, sino también a los ecuatorianos, cuyos recursos deberían haberse destinado a atender necesidades prioritarias.<p>
+          <br>
+
+        
+        
+        </div>
+
+
+
+
+
+        <div class="w-full lg:w-2/6 h-auto p-2.5 relative">
+          
+
+
+            <div class="w-full  h-52" > <Videostream /></div>
+            <Rfnoticiasenvivo />
+<div class="" style="position: sticky; top: 0 ;">
+  <Titulos titulo="Otras Entrevistas" descripcion="Descubre más entrevistas exclusivas con protagonistas de la actualidad, análisis directos y voces que marcan la agenda informativa en Radio Forever." />
+
+              <EntrevistaList />
+          </div>
+        </div>
+        
+    
+    
+    
+    
+    
+        </div>
+       
+    </div>
+
+
+</Layout>

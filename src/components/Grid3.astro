@@ -1,0 +1,26 @@
+---
+import Titulos from "./Titulos.astro"
+import Newslist from "./Newslist.astro";
+import FeaturedBanner2 from "../components/FeaturedBanner2.astro";
+---
+
+<div class="w-full max-w-10/12 lg:w-10/12 m-auto">
+
+<Titulos  titulo="Economía"/>
+
+
+<div class="flex flex-col lg:flex-row w-full gap-4">
+    
+    <div class="w-full lg:w-3/5">
+    <!-- Contenido del div de 60% -->
+    <FeaturedBanner2 category="Economía" offset={0} />
+    </div>
+    <div class="w-full lg:w-1/5">
+    <Newslist category="Economía" postCount={4} offset={1} />
+    </div>
+    
+    <div class="w-full lg:w-1/5">
+        <Newslist category="Economía" postCount={4} offset={5} />
+        </div>
+</div>
+</div>

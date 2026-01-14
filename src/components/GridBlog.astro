@@ -1,0 +1,26 @@
+---
+import Videostream from "./Videostream.astro"
+import Noticiablog from "./Noticiasblog.astro";
+import Newslist from '../components/Newslist.astro';
+
+---
+
+<!-- CONTENEDOR FULL ANCHO -->
+<div class="w-full max-w-7xl mx-auto mt-28 gap-6 flex flex-col md:flex-row">
+    <!-- RECTÁNGULO GRANDE (70%) -->
+    <div class="w-full md:flex-3 h-[500px] ">
+      
+
+
+
+        
+
+    </div>
+  
+    <!-- RECTÁNGULO ALTO DERECHO (30%) -->
+    <div class="w-full md:flex-1 h-[500px]  mt-6 md:mt-0">
+      <Videostream />
+      <Newslist category="destacadas" postCount={7} />
+    </div>
+  </div>
+      

@@ -1,0 +1,119 @@
+---
+// src/components/NewsletterNoJS.astro
+const { 
+  title = "Reciba las noticias destacadas por correo",
+  description = "Le ofrecemos la posibilidad de recibir las noticias destacadas cada lunes, miércoles y viernes por correo electrónico.",
+  actionUrl = "https://forms.formspree.io/f/your-form-id", // Usa Formspree, Netlify Forms, etc.
+  buttonText = "Suscribirse",
+  accentColor = "#000000"
+} = Astro.props;
+---
+
+<div class="newsletter-nojs">
+  <div class="content">
+    <h3 class="title">{title}</h3>
+    <p class="description">{description}</p>
+  </div>
+  
+  <form 
+    class="form"
+    method="POST"
+    action={actionUrl}
+    target="_blank"
+    
+  >
+    <input
+      type="email"
+      name="email"
+      placeholder="tu@email.com"
+      required
+      class="email-input"
+      aria-label="Dirección de correo electrónico"
+    />
+    <input type="hidden" name="_subject" value="Nueva suscripción al newsletter" />
+    <input type="hidden" name="_language" value="es" />
+    
+    <button type="submit" class="submit-button">
+      {buttonText}
+    </button>
+    
+    <p class="privacy">
+      Al suscribirte aceptas nuestra 
+      <a href="/privacidad" class="privacy-link">política de privacidad</a>.
+    </p>
+  </form>
+</div>
+
+<style>
+  .newsletter-nojs {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fafafa;
+  }
+  
+  .title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: #1a1a1a;
+  }
+  
+  .description {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0 0 1.5rem 0;
+    line-height: 1.5;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .email-input {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    color: #333;
+    background: #fff;
+  }
+  
+  .email-input:focus {
+    outline: none;
+    border-color: var(--accent-color, #000000);
+  }
+  
+  .submit-button {
+    background-color: var(--accent-color, #000000);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .submit-button:hover {
+    opacity: 0.9;
+  }
+  
+  .privacy {
+    font-size: 0.75rem;
+    color: #666;
+    margin: 0.5rem 0 0 0;
+    text-align: center;
+  }
+  
+  .privacy-link {
+    color: var(--accent-color, #000000);
+    text-decoration: none;
+  }
+</style>

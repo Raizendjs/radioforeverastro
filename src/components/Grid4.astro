@@ -1,0 +1,42 @@
+---
+import Titulos from "./Titulos.astro"
+import Newslist from "./Newslist.astro";
+import FeaturedBanner2 from "../components/FeaturedBanner2.astro";
+---
+
+
+<div class="w-full h-auto">
+    
+    <div class="w-full h-auto  max-w-10/12  mx-auto "><Titulos  titulo="Entretenimiento"/></div>
+    <div class="w-full h-auto  max-w-10/12 mx-auto flex flex-col md:flex-row">
+
+<!-- Artículos 6-10 de Política -->
+<div class="w-full mx-auto  relative">
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-10">
+
+        <div class="sm:col-span-6 lg:col-span-5 ">
+         <FeaturedBanner2 category="entretenimiento" offset={0} />
+            </div>
+
+        <div class="sm:col-span-6 lg:col-span-4 ">
+            
+            <Newslist category="entretenimiento" postCount={4} offset={1}     />
+        </div>
+
+        <div class="sm:col-span-12 lg:col-span-3 ">
+            <FeaturedBanner2 category="entretenimiento" offset={8} />
+            
+
+        </div>
+
+    </div>
+</div>
+
+    
+    
+        
+    
+    
+        
+    </div>
+    </div>

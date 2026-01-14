@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+
+import Videostream from "../../components/Videostream.astro";
+import Rfnoticiasenvivo from "../../components/Rfnoticiasenvivo.astro";
+import EntrevistaList from "../../components/EntrevistaList.astro";
+import Banner1 from '../../components/Banner1.astro';
+import Titulos from '../../components/Titulos.astro';
+---
+
+
+<Layout title="Xavier Jordán ha hostigado a mi familia - Entrevista con Tamia Villavicencio" >
+
+
+
+
+    <div class="w-full max-w-10/12 h-auto m-auto flex flex-col lg:flex-row  mt-3 gap-2">
+
+ 
+
+        <div class="w-full lg:w-4/6 h-auto p-4 border-gray-50 border rounded-lg ">
+        <!-- Contenido del div de 60% -->
+        <h3 class="text-3xl mb-5 font-bold" >  "Xavier Jordán ha hostigado a mi familia" - Entrevista con Tamia Villavicencio
+        </h3>
+
+        
+        <Banner1 />
+        <br>
+        
+        <iframe width="100%" height="455" src="https://www.youtube.com/embed/ruN4QaFaLxQ?si=adzGF0o9P085pngW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+       <br><br>
+        <p class="font-stretch-normal" > 
+
+            La justicia ecuatoriana ha solicitado a Interpol la emisión de una alerta roja en contra de José Serrano, exministro del Interior durante el correísmo, y Xavier Jordán Mendoza, ambos actualmente residentes en Estados Unidos.
+<br><br>
+Esta solicitud se produce en una semana clave para el caso del magnicidio de Fernando Villavicencio, que ha mostrado avances significativos. La jueza Luz María Ortiz ordenó prisión preventiva para los procesados en esta causa.
+<br><br>
+Tanto Serrano como Jordán se encuentran en jaque desde su residencia en Miami, mientras el proceso judicial continúa su curso. Por su parte, Tamia Villavicencio, hija del excandidato presidencial asesinado, ofreció detalles sobre el progreso de las investigaciones, que ya superan los dos años sin identificar a los autores intelectuales, durante una entrevista en el programa Al Borde de la Noche.
+<br><br>
+        
+        </div>
+
+
+
+
+
+        <div class="w-full lg:w-2/6 h-auto p-2.5 relative">
+          
+
+
+            <div class="w-full  h-52" > <Videostream /></div>
+            <Rfnoticiasenvivo />
+<div class="" style="position: sticky; top: 0 ;">
+  <Titulos titulo="Otras Entrevistas" descripcion="Descubre más entrevistas exclusivas con protagonistas de la actualidad, análisis directos y voces que marcan la agenda informativa en Radio Forever." />
+
+              <EntrevistaList />
+          </div>
+        </div>
+        
+    
+    
+    
+    
+    
+        </div>
+       
+    </div>
+
+
+</Layout>

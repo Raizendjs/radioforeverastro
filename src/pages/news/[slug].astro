@@ -1,0 +1,241 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Banner1 from "../../components/Banner1.astro";
+import Banner2 from "../../components/Banner2.astro";
+import Videostream from "../../components/Videostream.astro";
+import Rfnoticiasenvivo from "../../components/Rfnoticiasenvivo.astro";
+import Titulos from "../../components/Titulos.astro";
+import Newslist from "../../components/Newslist.astro";
+import Noticiaspormail from "../../components/Noticiaspormail.astro";
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+
+const res = await fetch(`https://www.radioforever925.com/wp-json/wp/v2/posts?slug=${slug}&_embed`);
+const data = await res.json();
+const post = data?.[0];
+
+if (!post) {
+    return new Response("404 - Noticia no encontrada", { status: 404 });
+}
+
+// SEO limpio
+const title = post.title.rendered.replace(/<[^>]*>/g, "");
+const description = post.excerpt?.rendered
+    ?.replace(/<[^>]*>/g, "")
+    ?.substring(0, 160) || title;
+
+// Imagen destacada
+const featuredImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null;
+
+// Categorías
+const categories = post._embedded?.["wp:term"]?.[0] || [];
+
+// Fecha
+const formattedDate = new Date(post.date).toLocaleDateString("es-EC", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+});
+
+// Extraer extracto del contenido (primeras 35 palabras)
+const contentText = post.content.rendered
+    .replace(/<[^>]*>/g, "") // Eliminar etiquetas HTML
+    .replace(/\s+/g, " ")    // Normalizar espacios
+    .trim();
+
+const extracto = contentText
+    .split(" ")
+    .slice(0, 45)
+    .join(" ") + "...";
+
+// URL canónica REAL
+const canonical = `https://www.radioforever925.com/blog/${slug}`;
+
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+    <!-- CONTENEDOR FULL ANCHO -->
+    <div class="w-full h-auto max-w-10/12 mx-auto mt-6 gap-6 flex flex-col md:flex-row">
+        <!-- RECTÁNGULO GRANDE (70%) -->
+        <div class="w-full md:flex-3 h-auto p-0.5 ">
+            <br>
+            <!-- CATEGORÍAS -->
+            {categories.length > 0 && (
+                <div class="mb-3 flex flex-wrap gap-2">
+                    {categories.map(cat => (
+                        <span class="text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full">
+                            {cat.name}
+                        </span>
+                    ))}
+                </div>
+            )}
+            <!-- TÍTULO -->
+            <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-3">
+                {title}
+            </h1>
+            <!-- META -->
+            <div class="text-sm text-slate-500 mb-6">
+                Publicado el {formattedDate}
+            </div>
+
+            <!-- EXTRACTO DE LA NOTICIA -->
+            <div 
+            style="font-size: 1.3rem;"
+            class=" text-slate-700 mb-6 font-normal  bg-blue-50 border-l-4 border-blue-500 pl-4 py-2  rounded-r">
+                {extracto}
+            </div>
+
+            <!-- IMAGEN DESTACADA -->
+            {featuredImage && (
+                <img src={featuredImage} alt={title} class="w-full h-auto rounded-xl mb-8" loading="eager" />
+            )}
+            <Banner1 /><br>
+            <!-- ARTÍCULO -->
+            <article class="article-content prose prose-slate max-w-none" set:html={post.content.rendered} />
+            <!-- VOLVER -->
+            <div class="mt-12">
+                <a href="/blog" class="inline-block text-blue-600 font-semibold hover:underline">
+                    ← Volver a noticias
+                </a>
+            </div>
+        </div>
+        <!-- RECTÁNGULO ALTO DERECHO (30%) -->
+        <div class="w-auto h-auto md:flex-1 mt-6 p-3.5 lg:sticky lg:-top-65 self-start">
+            <div id="f" class="w-auto h-auto">
+                <div class="w-full h-52 -mt-2.5">
+                    <Videostream />
+                </div>
+                <Rfnoticiasenvivo />
+                <Titulos titulo="Lo más popular" />
+                <Newslist category="destacadas" postCount={12} />
+                <Banner2 />
+                <Titulos titulo="Noticias por e-mail" />
+            </div>
+            <Noticiaspormail />
+        </div>
+    </div>
+</Layout>
+
+<style>
+    /* Estilos para el HTML inyectado por set:html */
+    :global(.article-content) {
+       font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 300;
+        height: auto;
+
+    }
+
+    /* H2: más grande y con más espacio arriba/abajo */
+    :global(.article-content h2) {
+        font-size: 1.5rem;
+        /* 28px */
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+        :global(.article-content h2) {
+            font-size:  2rem;
+            /* 36px */
+        }
+    }
+
+    :global(.article-content h3) {
+        font-size: 1.5rem;
+        /* 28px */
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+        :global(.article-content h3) {
+            font-size:  2rem;
+            /* 36px */
+        }
+    }
+
+    :global(.article-content h4) {
+        font-size: 1.5rem;
+        /* 28px */
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+        :global(.article-content h4) {
+            font-size:  2rem;
+            /* 36px */
+        }
+    }
+
+
+
+    /* Párrafos: aumentar espacio entre párrafos */
+    :global(.article-content p) {
+        margin: 0 0 2rem 0;
+        /* más espacio inferior */
+        font-size: 1.3rem;
+        line-height: 1.7;
+        font-weight: 400;
+        color: rgb(61, 61, 61) ;
+        /* línea más suelta para mejor lectura */
+    }
+
+    /* Resaltar texto en negritas dentro de párrafos */
+    :global(.article-content p strong),
+    :global(.article-content p b) {
+        font-weight: 600;
+        color: #1b1b1b;
+    }
+
+    :global(.article-content img) {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 1rem auto;
+        border-radius: 0.4rem;
+    }
+
+    :global(.article-content figure) {
+        margin: 1rem 0;
+    }
+
+    :global(.article-content ul),
+    :global(.article-content ol) {
+        margin: 0 0 1rem 1.25rem;
+        line-height: 1.8;
+        display: list-item;
+        
+    }
+
+    :global(.article-content li) {
+        margin: 0 0 1rem 1.25rem;
+        line-height: 1.5;
+        font-size: 1.3rem;
+        display: list-item;
+        
+
+    }
+
+    :global(.article-content blockquote) {
+        border-left: 4px solid rgba(15, 23, 42, 0.08);
+        padding: 0.75rem 1rem;
+        margin: 1.25rem 0;
+        color: #0f172a;
+        background: rgba(15, 23, 42, 0.02);
+    }
+
+    /* enlaces */
+    :global(.article-content a) {
+        color: #1278fd;
+        /* teal-400 */
+        text-decoration: underline;
+    }
+
+  
+</style>

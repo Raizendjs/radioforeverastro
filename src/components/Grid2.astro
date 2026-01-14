@@ -1,0 +1,30 @@
+---
+import Posthead from "./Posthead.astro"
+import HorizontalNewsList3 from "./HorizontalNewsList3.astro"
+import FeaturedBanner from '../components/FeaturedBanner2.astro';
+import FeaturedBanner2 from "../components/FeaturedBanner2.astro";
+
+---
+
+
+
+<div class="w-full h-auto bg-black">
+
+<div class="w-full h-auto  max-w-10/12 mx-auto  mt-4 gap-6 flex flex-col md:flex-row">
+
+
+    <div class="w-full md:flex-1 h-auto ">
+ 
+      <FeaturedBanner2 category="internacional" offset={0} />
+      </div>
+    
+      <!-- RECTÁNGULO ALTO DERECHO (30%) -->
+      <div class="w-full h-auto md:flex-1   mt-6 md:mt-0">
+
+        <HorizontalNewsList3 category="internacional" postCount={8} offset={1} />  
+    </div>
+
+
+    
+</div>
+</div>
